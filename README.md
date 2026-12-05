@@ -8,7 +8,7 @@ todo (HTML, CSS y JavaScript) vive en `index.html`.
 
 ## Qué incluye
 
-Tres pestañas en una barra inferior fija, con desplazamiento entre secciones:
+Cuatro pestañas en una barra inferior fija, con desplazamiento entre secciones:
 
 1. **Trivia LorcaCheck** — seis preguntas sobre Lorca y su obra, con
    corrección inmediata, dato explicativo y tres perfiles según los aciertos.
@@ -18,6 +18,24 @@ Tres pestañas en una barra inferior fija, con desplazamiento entre secciones:
 3. **Reparto** — seis fichas de personajes con filtro por época y buscador por
    nombre o intérprete. Al tocar una ficha se abre una hoja inferior con el
    retrato completo.
+4. **Asador** — la carta de pintxos de Asador Sidrería Sagasti (Heron City, Las
+   Rozas) para la cena de después del cine: los ocho pintxos calientes a 3,80 €
+   con ilustración propia, descripción larga en la hoja inferior y un botón para
+   apuntarlos en una **ronda** que suma el total en euros; debajo, las tapas de
+   barra, las raciones y los postres con sus precios.
+
+## La pestaña Asador
+
+Los nombres y precios salen de la carta publicada por el restaurante
+([asadorsagasti.es](https://asadorsagasti.es/carta-de-pintxos/), consultada en
+diciembre de 2026, IVA incluido). La carta no incluye fotografía de los pintxos,
+así que cada uno lleva una **ilustración SVG dibujada a mano en el propio
+archivo**: sin imágenes externas, sin licencias y sin peso extra.
+
+Datos del local que muestra la app: C. C. Heron City, Juan Ramón Jiménez s/n,
+28230 Las Rozas (Madrid); todos los días de 12:30 a 23:00; teléfono
+916 403 166. Los pintxos y las tapas son de barra y no admiten reserva (las
+reservas son solo para pedir a la carta).
 
 ## Detalles técnicos
 
@@ -28,9 +46,10 @@ Tres pestañas en una barra inferior fija, con desplazamiento entre secciones:
   un único archivo siga siendo autosuficiente.
 - **Icono generado**: el `apple-touch-icon` se dibuja en un `<canvas>` al
   arrancar, así no hace falta ningún PNG.
-- **Persistencia local**: dos claves de `localStorage`
+- **Persistencia local**: tres claves de `localStorage`
   - `bnn_trivia_best` — mejor número de aciertos (0-6).
   - `bnn_conexiones` — años marcados como vistos en la línea temporal.
+  - `bnn_ronda` — ids de los pintxos apuntados en la ronda de la cena.
 - **Accesibilidad**: pestañas con `role="tab"`, `aria-selected` y navegación por
   flechas/Inicio/Fin; hoja inferior como `role="dialog"` con trampa de foco y
   cierre con `Escape`; avisos con `aria-live`; foco visible dorado y respeto a

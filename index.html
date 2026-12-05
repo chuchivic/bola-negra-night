@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0a">
-<meta name="description" content="Bola Negra Night: acompañamiento para una noche de cena y cine en torno a «La bola negra» y los Sonetos del amor oscuro de Federico García Lorca.">
+<meta name="description" content="Bola Negra Night: trivia, cronología, reparto y la carta de pintxos de Sagasti (Heron City) para una noche de cine y cena en torno a «La bola negra» de Lorca.">
 <meta name="color-scheme" content="dark">
 <title>Bola Negra Night</title>
 
@@ -676,6 +676,294 @@ h1,h2,h3,p{margin:0}
   margin-top:18px;
 }
 
+/* ---------- Asador (cuarta pestaña) ---------- */
+.sitio{
+  margin-top:16px;
+  padding:12px 15px;
+  border:1px solid var(--linea);
+  border-radius:14px;
+  background:radial-gradient(120% 90% at 10% 0%,rgba(139,26,26,.22),transparent 66%),
+             linear-gradient(160deg,#151213,#0d0d0e);
+}
+.sitio__linea{
+  display:flex;
+  gap:10px;
+  align-items:baseline;
+  padding:8px 0;
+  border-bottom:1px solid rgba(201,162,39,.1);
+  font-size:13px;
+}
+.sitio__linea:last-child{border-bottom:0;padding-bottom:0}
+.sitio__clave{
+  flex:0 0 auto;
+  font-size:10px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--dorado);
+}
+.sitio__valor{
+  flex:1 1 auto;
+  text-align:right;
+  font-weight:300;
+  line-height:1.4;
+  color:var(--hueso);
+}
+.sitio__valor a{
+  color:var(--hueso);
+  text-decoration:none;
+  border-bottom:1px solid rgba(201,162,39,.35);
+}
+.sitio__valor a:hover{color:var(--dorado)}
+
+.destacado{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-top:14px;
+  padding:13px 15px;
+  border-radius:14px;
+  border:1px dashed rgba(201,162,39,.42);
+  background:linear-gradient(160deg,rgba(201,162,39,.11),rgba(10,10,10,.35));
+}
+.destacado__texto{
+  font-family:var(--serif);
+  font-size:14.5px;
+  line-height:1.4;
+  color:var(--hueso);
+}
+.destacado__texto em{
+  display:block;
+  font-family:var(--sans);
+  font-style:normal;
+  margin-top:3px;
+  font-size:11.5px;
+  letter-spacing:.04em;
+  color:var(--hueso-tenue);
+}
+.destacado__precio{
+  flex:0 0 auto;
+  font-size:16px;
+  color:var(--dorado);
+  white-space:nowrap;
+}
+
+.subtitulo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:26px;
+  font-size:10.5px;
+  font-weight:500;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--hueso-tenue);
+}
+.subtitulo::after{
+  content:"";
+  flex:1 1 auto;
+  height:1px;
+  background:linear-gradient(90deg,rgba(201,162,39,.4),transparent);
+}
+
+.pinchos{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:12px;
+  margin-top:14px;
+}
+.pincho{
+  display:flex;
+  gap:10px;
+  align-items:stretch;
+  padding:11px;
+  border:1px solid var(--linea);
+  border-radius:14px;
+  background:linear-gradient(160deg,#151213,#0d0d0e);
+  transition:border-color .2s ease,box-shadow .2s ease;
+  animation:aparecerFicha .24s ease both;
+}
+.pincho[data-elegido="si"]{
+  border-color:rgba(201,162,39,.55);
+  box-shadow:0 0 0 1px rgba(201,162,39,.22),0 10px 24px rgba(0,0,0,.45);
+}
+.pincho__abrir{
+  flex:1 1 auto;
+  display:flex;
+  gap:11px;
+  align-items:flex-start;
+  min-width:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:inherit;
+  text-align:left;
+  -webkit-tap-highlight-color:transparent;
+}
+.pincho__arte{
+  flex:0 0 auto;
+  width:72px;height:72px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border-radius:12px;
+  border:1px solid rgba(201,162,39,.18);
+  background:radial-gradient(circle at 50% 34%,rgba(201,162,39,.15),rgba(0,0,0,.72));
+}
+.pincho__arte svg{width:100%;height:100%;display:block}
+.pincho__cuerpo{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
+}
+.pincho__nombre{
+  font-family:var(--serif);
+  font-size:15.5px;
+  line-height:1.24;
+  font-weight:500;
+}
+.pincho__desc{
+  display:-webkit-box;
+  font-size:12.5px;
+  font-weight:300;
+  line-height:1.5;
+  color:var(--hueso-tenue);
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.pincho__precio{
+  font-size:11.5px;
+  letter-spacing:.06em;
+  color:var(--dorado);
+  white-space:nowrap;
+}
+.pincho__add{
+  flex:0 0 auto;
+  align-self:center;
+  display:grid;
+  place-items:center;
+  width:42px;height:42px;
+  border-radius:50%;
+  border:1px solid rgba(201,162,39,.35);
+  background:rgba(201,162,39,.08);
+  color:var(--dorado);
+  font-size:19px;
+  line-height:1;
+  transition:background .18s ease,color .18s ease,transform .12s ease,border-color .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.pincho__add:hover{border-color:var(--dorado)}
+.pincho__add:active{transform:scale(.94)}
+.pincho__add[aria-pressed="true"]{
+  background:linear-gradient(180deg,#dcb43c,var(--dorado));
+  border-color:var(--dorado);
+  color:#0a0a0a;
+  font-weight:600;
+}
+
+.precios{
+  margin-top:12px;
+  border:1px solid var(--linea);
+  border-radius:14px;
+  overflow:hidden;
+  background:rgba(255,255,255,.015);
+}
+.precio-fila{
+  display:flex;
+  gap:12px;
+  align-items:baseline;
+  justify-content:space-between;
+  padding:10px 14px;
+  border-bottom:1px solid rgba(201,162,39,.08);
+  font-size:13.5px;
+}
+.precio-fila:last-child{border-bottom:0}
+.precio-fila__nombre{
+  min-width:0;
+  font-weight:300;
+  color:var(--hueso);
+}
+.precio-fila__nombre span{
+  display:block;
+  margin-top:2px;
+  font-size:11.5px;
+  line-height:1.4;
+  color:var(--hueso-tenue);
+}
+.precio-fila__valor{
+  flex:0 0 auto;
+  color:var(--dorado);
+  font-variant-numeric:tabular-nums;
+}
+
+.ronda{
+  margin-top:22px;
+  padding:14px 16px 16px;
+  border:1px solid rgba(201,162,39,.32);
+  border-radius:14px;
+  background:radial-gradient(120% 100% at 100% 0%,rgba(139,26,26,.3),transparent 70%),
+             linear-gradient(160deg,#161213,#0c0c0d);
+}
+.ronda__cabecera{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.ronda__titulo{
+  font-family:var(--serif);
+  font-size:16px;
+  font-weight:500;
+}
+.ronda__total{
+  font-size:16px;
+  color:var(--dorado);
+  font-variant-numeric:tabular-nums;
+}
+.ronda__vacia{
+  margin-top:8px;
+  font-size:12.5px;
+  font-weight:300;
+  line-height:1.5;
+  color:var(--hueso-tenue);
+}
+.ronda__lista{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin:10px 0 0;
+  padding:0;
+  list-style:none;
+}
+.ronda__item{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:12.5px;
+  font-weight:300;
+  color:var(--hueso-tenue);
+}
+.ronda__item strong{
+  font-weight:400;
+  color:var(--hueso);
+}
+.ronda__acciones{
+  display:flex;
+  gap:10px;
+  margin-top:12px;
+}
+.ronda__acciones .boton{
+  flex:1 1 0;
+  min-height:44px;
+  font-size:13px;
+}
+
+/* Etiquetas por tipo de pincho */
+.etiqueta--brasa{border-color:rgba(217,106,106,.45);color:#e39595}
+.etiqueta--mar{border-color:rgba(120,170,220,.4);color:#9dc3e6}
+.etiqueta--clasico{border-color:rgba(201,162,39,.4);color:#d9bd63}
+
 /* ---------- Toast ---------- */
 .toast{
   position:fixed;
@@ -715,7 +1003,7 @@ h1,h2,h3,p{margin:0}
   max-width:480px;
   margin:0 auto;
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(4,1fr);
   gap:2px;
 }
 .tab{
@@ -726,14 +1014,14 @@ h1,h2,h3,p{margin:0}
   justify-content:center;
   gap:4px;
   min-height:58px;
-  padding:8px 2px;
+  padding:8px 1px;
   border:0;
   border-radius:12px;
   background:transparent;
   color:var(--hueso-tenue);
-  font-size:11.5px;
+  font-size:10.5px;
   font-weight:500;
-  letter-spacing:.05em;
+  letter-spacing:.02em;
   transition:color .2s ease,background .2s ease;
   -webkit-tap-highlight-color:transparent;
 }
@@ -895,6 +1183,64 @@ h1,h2,h3,p{margin:0}
       <p class="vacio" id="reparto-vacio" hidden>No hay nadie con ese nombre en esta noche.</p>
       <p class="firma">Retratos escritos para esta guía</p>
     </section>
+
+    <!-- ============ PESTAÑA 4 · ASADOR ============ -->
+    <section class="panel" id="panel-asador" role="tabpanel" aria-labelledby="tab-asador" tabindex="0" hidden>
+      <p class="eyebrow">Después del cine · 22:00</p>
+      <h2 class="titulo-panel">Ocho pintxos en Heron City</h2>
+      <p class="texto">Asador Sidrería Sagasti, cocina cien por cien donostiarra a un paseo de la sala. Cada pintxo caliente cuesta 3,80&nbsp;€, se come de pie en la barra y no admite reserva: se llega, se elige con el dedo y se pide.</p>
+
+      <div class="sitio">
+        <div class="sitio__linea">
+          <span class="sitio__clave">Dónde</span>
+          <span class="sitio__valor">C.&nbsp;C. Heron City · Juan Ramón Jiménez s/n, 28230 Las Rozas</span>
+        </div>
+        <div class="sitio__linea">
+          <span class="sitio__clave">Horario</span>
+          <span class="sitio__valor">Todos los días, 12:30 – 23:00</span>
+        </div>
+        <div class="sitio__linea">
+          <span class="sitio__clave">Teléfono</span>
+          <span class="sitio__valor"><a href="tel:+34916403166">916 403 166</a></span>
+        </div>
+        <div class="sitio__linea">
+          <span class="sitio__clave">Reservas</span>
+          <span class="sitio__valor">Solo para carta; los pintxos son de barra</span>
+        </div>
+      </div>
+
+      <div class="destacado">
+        <span class="destacado__texto">Degustación de pintxos<em>Seis pintxos fríos a elección de la casa</em></span>
+        <span class="destacado__precio">19,50&nbsp;€</span>
+      </div>
+
+      <h3 class="subtitulo">Pintxos calientes · 3,80&nbsp;€</h3>
+      <p class="texto" style="margin-top:8px">Los ocho de la carta, con su retrato. Toca uno para leerlo entero o el&nbsp;+ para apuntarlo en tu ronda.</p>
+      <div class="pinchos" id="pinchos"></div>
+
+      <div class="ronda" id="ronda">
+        <div class="ronda__cabecera">
+          <h3 class="ronda__titulo">Tu ronda</h3>
+          <span class="ronda__total" id="ronda-total">0,00&nbsp;€</span>
+        </div>
+        <p class="ronda__vacia" id="ronda-vacia">Todavía no has apuntado ningún pintxo.</p>
+        <ul class="ronda__lista" id="ronda-lista"></ul>
+        <div class="ronda__acciones">
+          <button class="boton boton--fantasma" id="ronda-vaciar" type="button">Vaciar la ronda</button>
+        </div>
+      </div>
+
+      <h3 class="subtitulo">Tapas de barra</h3>
+      <div class="precios" id="lista-tapas"></div>
+
+      <h3 class="subtitulo">Raciones para compartir</h3>
+      <div class="precios" id="lista-raciones"></div>
+
+      <h3 class="subtitulo">Dulce final</h3>
+      <div class="precios" id="lista-postres"></div>
+
+      <p class="firma">Carta de Asador Sidrería Sagasti · precios con IVA incluido · ilustraciones propias</p>
+    </section>
   </main>
 </div>
 
@@ -928,6 +1274,15 @@ h1,h2,h3,p{margin:0}
       </svg>
       <span>Reparto</span>
     </button>
+    <button class="tab" id="tab-asador" role="tab" type="button" aria-selected="false"
+            aria-controls="panel-asador" aria-label="Asador Sagasti: pintxos y carta" tabindex="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 21.2V10.6"></path>
+        <circle cx="12" cy="6.9" r="2.9"></circle>
+        <path d="M8 12.4h8"></path>
+      </svg>
+      <span>Asador</span>
+    </button>
   </div>
 </nav>
 
@@ -946,6 +1301,7 @@ h1,h2,h3,p{margin:0}
   <p class="hoja__desc" id="hoja-desc"></p>
   <div class="hoja__pie">
     <span class="etiqueta" id="hoja-epoca"></span>
+    <button class="boton boton--fantasma" id="hoja-ronda" type="button" style="flex:1" hidden>Apuntar en la ronda</button>
     <button class="boton boton--fantasma" id="hoja-cerrar" type="button" style="flex:1">Cerrar</button>
   </div>
 </aside>
@@ -1026,7 +1382,8 @@ h1,h2,h3,p{margin:0}
    --------------------------------------------------------- */
 var CLAVES = {
   mejorMarca: 'bnn_trivia_best',
-  conexiones: 'bnn_conexiones'
+  conexiones: 'bnn_conexiones',
+  ronda: 'bnn_ronda'
 };
 
 function leerNumero(clave, porDefecto) {
@@ -1645,7 +2002,13 @@ function abrirHoja(personaje, disparador) {
   document.getElementById('hoja-desc').textContent = personaje.largo;
   var etiqueta = document.getElementById('hoja-epoca');
   etiqueta.textContent = personaje.epoca;
-  etiqueta.className = 'etiqueta etiqueta--' + personaje.epoca;
+  etiqueta.className = personaje.claseEtiqueta
+    ? 'etiqueta ' + personaje.claseEtiqueta
+    : 'etiqueta etiqueta--' + personaje.epoca;
+
+  /* Solo los pinchos ofrecen apuntarse a la ronda desde la hoja */
+  pinchoEnHoja = personaje.tipo === 'pincho' ? personaje.id : null;
+  actualizarBotonHoja();
 
   var hoja = document.getElementById('hoja');
   hoja.classList.add('abierta');
@@ -1720,13 +2083,396 @@ function iniciarReparto() {
 }
 
 /* ---------------------------------------------------------
-   7. Arranque
+   7. Asador Sagasti · carta de pintxos y tapas
+   Datos tomados de la carta publicada por el restaurante
+   (asadorsagasti.es, Heron City Las Rozas, diciembre 2026).
+   Las ilustraciones son dibujos SVG propios: la carta no
+   incluye fotografía de los pintxos.
+   --------------------------------------------------------- */
+var PRECIO_PINTXO = 3.8;
+
+var PINTXOS = [
+  {
+    id: 'gratinado',
+    nombre: 'Gratinado de rape y gambas',
+    tipo: 'mar',
+    tipoTexto: 'Del mar',
+    corto: 'Rape desmigado y gambas bajo una costra dorada que aún humea.',
+    largo: 'Rape y gambas peladas bajo una bechamel espesa que se dora en el horno hasta formar costra. Llega temblando en su cazuelita: debajo, el pescado se abre en hebras dulces; encima, el borde tostado cruje al primer toque. Es el bocado que huele a marea y sabe a domingo.'
+  },
+  {
+    id: 'cachopo',
+    nombre: 'Cachopo de buey con queso brie',
+    tipo: 'clasico',
+    tipoTexto: 'De cuchara y tenedor',
+    corto: 'Dos láminas de buey que abrazan brie fundido y se estira al cortarlo.',
+    largo: 'Dos filetes finísimos de buey con una lámina generosa de brie en medio, empanados y fritos al momento. Al partirlo, el queso se estira como una promesa larga: fuera crujiente de pan rallado, dentro carne jugosa y un corazón cremoso que pide pan para no perder ni una gota.'
+  },
+  {
+    id: 'papada',
+    nombre: 'Papada ibérica con pimientos de piquillo',
+    tipo: 'brasa',
+    tipoTexto: 'De brasa',
+    corto: 'Papada cocinada lenta hasta volverse mantequilla sobre piquillo asado.',
+    largo: 'Papada de cerdo ibérico guisada sin prisa hasta que se corta con el tenedor, servida sobre una tira de piquillo asado. La grasa se ha vuelto untuosa y dulce, y el pimiento —también dulce, un poco ahumado— le pone el contrapunto justo para que el bocado no pese.'
+  },
+  {
+    id: 'foie',
+    nombre: 'Foie fresco de las Landas',
+    tipo: 'clasico',
+    tipoTexto: 'De fiesta',
+    corto: 'Dorado por fuera, tembloroso por dentro, con sal en escamas.',
+    largo: 'Un lóbulo de foie pasado apenas por la plancha: la superficie queda dorada y el interior sigue temblando. Se termina con unas escamas de sal que estallan y un pan de miga firme para empujar. Es el bocado más silencioso de la barra: al primer mordisco, la conversación se detiene sola.'
+  },
+  {
+    id: 'solomillo',
+    nombre: 'Solomillo de vaca vieja con queso brie',
+    tipo: 'brasa',
+    tipoTexto: 'De brasa',
+    corto: 'Carne de sabor profundo con una lámina de brie derritiéndose encima.',
+    largo: 'Solomillo de vaca vieja marcado en la brasa, rojo en el centro, con una lámina de brie que se derrite sobre el calor residual. La carne tiene ese sabor largo y mineral de los animales que han vivido, y el queso le añade una nota láctea que lo redondea sin taparlo.'
+  },
+  {
+    id: 'tortilla',
+    nombre: 'Tortilla de bacalao o patata',
+    tipo: 'clasico',
+    tipoTexto: 'De barra',
+    corto: 'Jugosa, apenas cuajada: el pincho más honesto de la casa.',
+    largo: 'La tortilla vasca en su punto exacto: apenas cuajada por dentro, con la patata confitada o el bacalao desmigado repartido sin aspavientos. Se corta en un taco grueso y se come tibia, con los dedos, mientras se decide el siguiente pincho. Aquí se mide una barra.'
+  },
+  {
+    id: 'secreto',
+    nombre: 'Secreto ibérico asado y manzana',
+    tipo: 'brasa',
+    tipoTexto: 'De brasa',
+    corto: 'Humo de cerdo ibérico con una compota tibia de manzana.',
+    largo: 'Secreto ibérico asado hasta que la grasa se dora y cruje, acompañado de una manzana cocida apenas, ácida y tibia. El humo y la fruta se dan la mano en un bocado corto y brillante, de esos que se piden dos veces porque el primero se acaba demasiado rápido.'
+  },
+  {
+    id: 'txistorra',
+    nombre: 'Txistorra de Orio a la brasa',
+    tipo: 'brasa',
+    tipoTexto: 'De brasa',
+    corto: 'Piel chisporroteante, pimentón y ajo: pide sidra a gritos.',
+    largo: 'Txistorra de Orio hecha a la brasa hasta que la piel chisporrotea y suelta su grasa roja sobre el pan. Pimentón, ajo y un punto de sal: un bocado cálido y directo que sabe a sidrería, a mesa larga y a las tres de la tarde. Con una sidra natural fría, es difícil parar.'
+  }
+];
+
+
+/* La carta marca un precio único para los ocho pintxos calientes */
+PINTXOS.forEach(function(pincho){
+  if (typeof pincho.precio !== 'number') pincho.precio = PRECIO_PINTXO;
+});
+
+/* Ilustraciones (SVG propio, sin peticiones ni fotos externas) */
+var ARTE = {
+  gratinado:
+    '<ellipse cx="48" cy="82" rx="30" ry="5" fill="#1b1718"/>' +
+    '<path d="M20 54c0-9 12.5-15 28-15s28 6 28 15v6c0 6-12.5 10-28 10s-28-4-28-10z" fill="#b3792f"/>' +
+    '<path d="M20 54c0-9 12.5-15 28-15s28 6 28 15c0 4.4-12.5 8-28 8s-28-3.6-28-8z" fill="#e2b45c"/>' +
+    '<circle cx="37" cy="50" r="4.4" fill="#f0cf8a"/>' +
+    '<circle cx="57" cy="53" r="3.6" fill="#f0cf8a"/>' +
+    '<circle cx="47" cy="47" r="3" fill="#c9705a"/>' +
+    '<path d="M31 62c5-3 10-3 14-1M51 64c4-2 9-3 13-1" stroke="#f7ecd2" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".85"/>' +
+    '<path d="M14 44c3-5 8-3 8 2M74 40c3-4 7-2 7 2" stroke="#bdb6a8" stroke-width="2" stroke-linecap="round" fill="none" opacity=".45"/>',
+  cachopo:
+    '<ellipse cx="48" cy="82" rx="28" ry="4.6" fill="#1b1718"/>' +
+    '<path d="M20 62c0-7 12.5-12 28-12s28 5 28 12-12.5 12-28 12-28-5-28-12z" fill="#a76a27"/>' +
+    '<path d="M24 55c0-6 10.7-10 24-10s24 4 24 10-10.7 10-24 10-24-4-24-10z" fill="#d9a94b"/>' +
+    '<path d="M30 55c5 6 31 6 36 0" stroke="#f6e8bb" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="40" cy="49" r="1.7" fill="#8a5a24"/>' +
+    '<circle cx="52" cy="47" r="1.5" fill="#8a5a24"/>' +
+    '<circle cx="61" cy="51" r="1.6" fill="#8a5a24"/>' +
+    '<path d="M27 65c6 5 36 5 42 0" stroke="#8a5a24" stroke-width="1.8" fill="none" opacity=".5"/>',
+  papada:
+    '<ellipse cx="48" cy="82" rx="27" ry="4.6" fill="#1b1718"/>' +
+    '<rect x="23" y="48" width="50" height="21" rx="7" fill="#3a2a27"/>' +
+    '<rect x="23" y="48" width="50" height="8" rx="4" fill="#57423c" opacity=".85"/>' +
+    '<path d="M16 64c10-11 27-13 40-5 6 4 12 3 18-2-2 10-13 16-24 13-13-4-26 1-34-6z" fill="#a5372b"/>' +
+    '<path d="M21 60c9-7 23-8 32-2" stroke="#cf6a5a" stroke-width="2.2" fill="none" opacity=".7" stroke-linecap="round"/>' +
+    '<circle cx="35" cy="53" r="1.5" fill="#f5f0e6" opacity=".3"/>',
+  foie:
+    '<ellipse cx="48" cy="82" rx="26" ry="4.4" fill="#1b1718"/>' +
+    '<path d="M29 68c-5-11 1-24 16-26 15-2 24 9 22 20-2 10-13 15-24 13-6-1-12-3-14-7z" fill="#b0713c"/>' +
+    '<path d="M29 62c7-5 24-7 37-3" stroke="#6b3c1c" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".8"/>' +
+    '<path d="M36 41c4-4 10-6 16-5" stroke="#d99a63" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>' +
+    '<rect x="52" y="48" width="2.4" height="2.4" fill="#f5f0e6" opacity=".9" transform="rotate(20 53 49)"/>' +
+    '<rect x="42" y="56" width="2.2" height="2.2" fill="#f5f0e6" opacity=".9" transform="rotate(-14 43 57)"/>' +
+    '<rect x="60" y="58" width="2" height="2" fill="#f5f0e6" opacity=".75"/>',
+  solomillo:
+    '<ellipse cx="48" cy="82" rx="27" ry="4.6" fill="#1b1718"/>' +
+    '<path d="M25 58h46v9c0 6-10.3 10-23 10s-23-4-23-10z" fill="#6d2e2a"/>' +
+    '<ellipse cx="48" cy="58" rx="23" ry="8" fill="#8b3f3a"/>' +
+    '<path d="M32 54l21-14 17 10-24 13z" fill="#f0e3bd"/>' +
+    '<path d="M32 54l21-14 17 10" stroke="#d8c79b" stroke-width="1.6" fill="none" stroke-linejoin="round"/>' +
+    '<path d="M45 66c4 3 11 2 13-2" stroke="#f9f2da" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+    '<path d="M36 61c4 2 9 2 13 1" stroke="#c76a5a" stroke-width="1.8" fill="none" opacity=".7"/>',
+  tortilla:
+    '<ellipse cx="48" cy="82" rx="28" ry="4.8" fill="#1b1718"/>' +
+    '<path d="M19 63c0-12 13-22 29-22s29 8 29 18-13 17-29 17-29-5-29-13z" fill="#e0bb55"/>' +
+    '<path d="M19 63c0 8 13 13 29 13s29-6 29-14" fill="none" stroke="#b8912f" stroke-width="2.6" opacity=".65"/>' +
+    '<circle cx="37" cy="57" r="3.8" fill="#f4e2a4"/>' +
+    '<circle cx="56" cy="61" r="3.2" fill="#f4e2a4"/>' +
+    '<circle cx="49" cy="50" r="3.4" fill="#fbf4dd"/>' +
+    '<circle cx="63" cy="51" r="2.2" fill="#fbf4dd"/>' +
+    '<path d="M27 68c3 2 7 3 11 2" stroke="#c9a63c" stroke-width="1.8" fill="none" opacity=".7"/>',
+  secreto:
+    '<ellipse cx="48" cy="82" rx="27" ry="4.6" fill="#1b1718"/>' +
+    '<rect x="18" y="49" width="45" height="18" rx="6" fill="#7d3b34"/>' +
+    '<path d="M24 54h33M24 60h33M24 66h30" stroke="#4b211d" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>' +
+    '<path d="M55 68c11-2 19-9 21-18-10 0-17 5-21 11z" fill="#d0563f"/>' +
+    '<path d="M57 66c8-4 15-10 17-15" stroke="#f2dcae" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="33" cy="57" r="1.6" fill="#e7b6a8" opacity=".5"/>',
+  txistorra:
+    '<ellipse cx="48" cy="82" rx="26" ry="4.4" fill="#1b1718"/>' +
+    '<path d="M20 62c0-12 9-21 19-17 11 4 21 0 27 6 6 6 3 15-4 18-10 4-17-4-25-1s-17 2-17-6z" fill="#a5372b"/>' +
+    '<path d="M27 57c6-6 17-6 23 0" stroke="#d4705c" stroke-width="2.4" fill="none" opacity=".8" stroke-linecap="round"/>' +
+    '<path d="M29 66h11M48 64h10M62 60h8" stroke="#4b211d" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>' +
+    '<circle cx="41" cy="51" r="1.4" fill="#e9503b"/>' +
+    '<circle cx="57" cy="53" r="1.3" fill="#e9503b"/>' +
+    '<circle cx="52" cy="68" r="1.3" fill="#e9503b"/>'
+};
+
+function artePincho(id) {
+  var dibujo = ARTE[id] || '';
+  return '<svg viewBox="0 0 96 96" aria-hidden="true" focusable="false">' + dibujo + '</svg>';
+}
+
+
+/* Resto de la carta (precios tal cual, IVA incluido) */
+var TAPAS = [
+  { nombre: 'Alcachofa frita de temporada', precio: 7.5, nota: 'Crujiente por fuera, cremosa por dentro, con su pena de aceite al salir.' },
+  { nombre: 'Croissant con foie, jamón ibérico y huevo poché', precio: 8.0, nota: 'Mantequilla, grasa de pato y yema: el desayuno de los valientes.' },
+  { nombre: 'Ravioli de rabo de toro con hongos y foie', precio: 7.5, nota: 'Guiso de rabo metido en pasta fina y bañado en su propia salsa.' },
+  { nombre: 'Brioche tostado relleno de pollo a la brasa', precio: 8.0, nota: 'Pan dulce, pollo jugoso y un toque de mayonesa ahumada.' },
+  { nombre: 'Txipirón de potera', precio: 8.0, nota: 'Plancha rápida, sal gruesa y un hilo de aceite: nada más hace falta.' },
+  { nombre: 'Torreznos ibéricos', precio: 8.0, nota: 'Costra que estalla y grasa que se deshace; pedir servilletas de más.' },
+  { nombre: 'Hamburguesita de txuleta', precio: 7.5, nota: 'Carne de txuleta picada gruesa, pan pequeño, bocado de dos mordiscos.' },
+  { nombre: 'Carrillera de ternera al vino tinto', precio: 8.5, nota: 'Se corta con la cuchara y sabe a domingo de invierno.' },
+  { nombre: 'Bocatín de calamares', precio: 7.0, nota: 'Rebozado fino, limón y pan de barra: la versión donostiarra del clásico.' },
+  { nombre: 'Mini de cachopo', precio: 9.5, nota: 'Todo el cachopo en formato de pincho, con su queso estirándose.' },
+  { nombre: 'Callos al estilo Sagasti', precio: 7.5, nota: 'Picante justo, espeso de pimentón, con garbanzo que se deshace.' },
+  { nombre: 'Risotto de puntalete con queso Idiazábal', precio: 7.0, nota: 'Arroz meloso y queso de pastor: cremoso y con carácter.' }
+];
+
+var RACIONES = [
+  { nombre: 'Morcilla de Beasain a la brasa', precio: 17.5 },
+  { nombre: 'Raviolis de rabo de toro con hongos y foie', precio: 24.0, nota: 'El plato que más se repite en las mesas.' },
+  { nombre: 'Pulpo a la brasa', precio: 26.5 },
+  { nombre: 'Tortilla de bacalao', precio: 16.5 },
+  { nombre: 'Croquetas de jamón', precio: 15.5 },
+  { nombre: 'Txipirones al estilo Pelayo', precio: 22.5 },
+  { nombre: 'Tartar de atún rojo con ajoblanco', precio: 26.0 },
+  { nombre: 'Torreznos ibéricos', precio: 18.0 },
+  { nombre: 'Alcachofa frita de temporada', precio: 22.0 },
+  { nombre: 'Huevos rotos a baja temperatura con jamón ibérico', precio: 17.5, nota: 'Patatas chips caseras hechas al momento.' },
+  { nombre: 'Cachopo de ternera de Ávila (para 2)', precio: 34.0 },
+  { nombre: 'Txipirón Begiahundi', precio: 25.0 },
+  { nombre: 'Hamburguesa de txuleta a la parrilla', precio: 24.0 },
+  { nombre: 'Carrillera de ternera guisada al vino tinto', precio: 25.0 },
+  { nombre: 'Callos al estilo Sagasti', precio: 22.0 },
+  { nombre: 'Ensaladilla rusa estilo Sagasti', precio: 14.5 }
+];
+
+var POSTRES = [
+  { nombre: 'Tarta de queso casera con helado de mascarpone y frutos rojos', precio: 8.5, nota: 'La más repetida en las reseñas: cremosa, con contrapunto ácido.' },
+  { nombre: 'Torrija caramelizada con helado de leche fresca', precio: 8.5 },
+  { nombre: 'Soufflé de chocolate con helado de dulce de leche', precio: 8.5 },
+  { nombre: 'Tarta fina de manzana con helado de vainilla', precio: 8.5 },
+  { nombre: 'Hojaldre crujiente con helado y crema de vainilla', precio: 8.5 },
+  { nombre: 'Mousse templada de queso con migas crujientes', precio: 8.5 },
+  { nombre: 'Queso de Idiazábal con membrillo y nueces', precio: 8.5 },
+  { nombre: 'Helados caseros', precio: 7.0 },
+  { nombre: 'Sorbete de limón al cava', precio: 7.0 }
+];
+
+var pinchoEnHoja = null;
+
+function formatearPrecio(valor) {
+  return valor.toFixed(2).replace('.', ',') + ' €';
+}
+
+/* Ids de pinchos apuntados en la ronda (se ignoran los que ya no existen) */
+function leerRonda() {
+  return leerLista(CLAVES.ronda, []).filter(function(id){
+    return PINTXOS.some(function(pincho){ return pincho.id === id; });
+  });
+}
+
+function estaEnRonda(id) {
+  return leerRonda().indexOf(id) !== -1;
+}
+
+function alternarRonda(id) {
+  var ids = leerRonda();
+  var posicion = ids.indexOf(id);
+  var anadido = posicion === -1;
+  if (anadido) {
+    ids.push(id);
+  } else {
+    ids.splice(posicion, 1);
+  }
+  guardarLista(CLAVES.ronda, ids);
+  pintarRonda();
+  var pincho = PINTXOS.filter(function(p){ return p.id === id; })[0];
+  mostrarToast(anadido ? 'Apuntado: ' + pincho.nombre : 'Fuera de la ronda: ' + pincho.nombre);
+}
+
+/* Tarjetas de los ocho pintxos calientes */
+function pintarPintxos() {
+  var contenedor = document.getElementById('pinchos');
+  if (!contenedor) return;
+  contenedor.innerHTML = '';
+
+  PINTXOS.forEach(function(pincho, posicion){
+    var tarjeta = document.createElement('article');
+    tarjeta.className = 'pincho';
+    tarjeta.setAttribute('data-id', pincho.id);
+    tarjeta.setAttribute('data-elegido', 'no');
+    tarjeta.style.animationDelay = (posicion * 30) + 'ms';
+
+    var abrir = document.createElement('button');
+    abrir.type = 'button';
+    abrir.className = 'pincho__abrir';
+    abrir.setAttribute('aria-label', pincho.nombre + ', ' + formatearPrecio(pincho.precio) + '. Leer la descripción completa');
+    abrir.innerHTML =
+      '<span class="pincho__arte">' + artePincho(pincho.id) + '</span>' +
+      '<span class="pincho__cuerpo">' +
+        '<span class="pincho__nombre">' + escapar(pincho.nombre) + '</span>' +
+        '<span class="pincho__desc">' + escapar(pincho.corto) + '</span>' +
+        '<span class="pincho__precio">' + formatearPrecio(pincho.precio) + '</span>' +
+      '</span>';
+    abrir.addEventListener('click', function(){
+      abrirHoja({
+        tipo: 'pincho',
+        id: pincho.id,
+        inicial: pincho.nombre.charAt(0),
+        nombre: pincho.nombre,
+        actor: 'Pintxo caliente · ' + formatearPrecio(pincho.precio),
+        rol: pincho.corto,
+        largo: pincho.largo,
+        epoca: pincho.tipoTexto,
+        claseEtiqueta: 'etiqueta--' + pincho.tipo
+      }, abrir);
+    });
+
+    var sumar = document.createElement('button');
+    sumar.type = 'button';
+    sumar.className = 'pincho__add';
+    sumar.textContent = '+';
+    sumar.setAttribute('aria-pressed', 'false');
+    sumar.setAttribute('aria-label', 'Apuntar ' + pincho.nombre + ' en mi ronda');
+    sumar.addEventListener('click', function(){
+      alternarRonda(pincho.id);
+    });
+
+    tarjeta.appendChild(abrir);
+    tarjeta.appendChild(sumar);
+    contenedor.appendChild(tarjeta);
+  });
+}
+
+/* Ronda: lista de apuntados y suma de precios */
+function pintarRonda() {
+  var lista = document.getElementById('ronda-lista');
+  var total = document.getElementById('ronda-total');
+  var vacia = document.getElementById('ronda-vacia');
+  if (!lista || !total) return;
+
+  var ids = leerRonda();
+  var suma = 0;
+  lista.innerHTML = '';
+
+  ids.forEach(function(id){
+    var pincho = PINTXOS.filter(function(p){ return p.id === id; })[0];
+    if (!pincho) return;
+    suma += pincho.precio;
+    var fila = document.createElement('li');
+    fila.className = 'ronda__item';
+    fila.innerHTML = '<strong>' + escapar(pincho.nombre) + '</strong>' +
+      '<span>' + formatearPrecio(pincho.precio) + '</span>';
+    lista.appendChild(fila);
+  });
+
+  total.textContent = formatearPrecio(suma);
+  if (vacia) vacia.hidden = ids.length > 0;
+
+  Array.prototype.slice.call(document.querySelectorAll('.pincho')).forEach(function(tarjeta){
+    var id = tarjeta.getAttribute('data-id');
+    var dentro = ids.indexOf(id) !== -1;
+    tarjeta.setAttribute('data-elegido', dentro ? 'si' : 'no');
+    var boton = tarjeta.querySelector('.pincho__add');
+    if (boton) {
+      boton.setAttribute('aria-pressed', dentro ? 'true' : 'false');
+      boton.textContent = dentro ? '✓' : '+';
+    }
+  });
+
+  actualizarBotonHoja();
+}
+
+/* Botón de la hoja inferior: apuntar o quitar el pincho abierto */
+function actualizarBotonHoja() {
+  var boton = document.getElementById('hoja-ronda');
+  if (!boton) return;
+  if (!pinchoEnHoja) {
+    boton.hidden = true;
+    return;
+  }
+  var dentro = estaEnRonda(pinchoEnHoja);
+  boton.hidden = false;
+  boton.setAttribute('aria-pressed', dentro ? 'true' : 'false');
+  boton.textContent = dentro ? 'Quitar de la ronda' : 'Apuntar en la ronda';
+}
+
+/* Filas de precio para tapas, raciones y postres */
+function pintarPrecios(idContenedor, lista) {
+  var contenedor = document.getElementById(idContenedor);
+  if (!contenedor) return;
+  contenedor.innerHTML = lista.map(function(item){
+    return '<div class="precio-fila">' +
+      '<span class="precio-fila__nombre">' + escapar(item.nombre) +
+        (item.nota ? '<span>' + escapar(item.nota) + '</span>' : '') +
+      '</span>' +
+      '<span class="precio-fila__valor">' + formatearPrecio(item.precio) + '</span>' +
+      '</div>';
+  }).join('');
+}
+
+function iniciarAsador() {
+  pintarPintxos();
+  pintarPrecios('lista-tapas', TAPAS);
+  pintarPrecios('lista-raciones', RACIONES);
+  pintarPrecios('lista-postres', POSTRES);
+  pintarRonda();
+
+  var vaciar = document.getElementById('ronda-vaciar');
+  if (vaciar) {
+    vaciar.addEventListener('click', function(){
+      guardarLista(CLAVES.ronda, []);
+      pintarRonda();
+      mostrarToast('Ronda vacía: se vuelve a empezar');
+    });
+  }
+
+  var botonHoja = document.getElementById('hoja-ronda');
+  if (botonHoja) {
+    botonHoja.addEventListener('click', function(){
+      if (!pinchoEnHoja) return;
+      alternarRonda(pinchoEnHoja);
+    });
+  }
+}
+
+/* ---------------------------------------------------------
+   8. Arranque
    --------------------------------------------------------- */
 function iniciarApp() {
   iniciarPestanas();
   iniciarLogicaTrivia();
   iniciarTimeline();
   iniciarReparto();
+  iniciarAsador();
 }
 
 if (document.readyState === 'loading') {
