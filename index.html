@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="Bola Negra Night: acompañamiento para una noche de cena y cine en torno a «La bola negra» y los Sonetos del amor oscuro de Federico García Lorca.">
+<meta name="color-scheme" content="dark">
+<title>Bola Negra Night</title>
+
+<!-- PWA / pantalla de inicio -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bola Negra">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23000000' stroke='%23c9a227' stroke-width='2'/%3E%3Ccircle cx='25' cy='24' r='3' fill='%23f5f0e6' opacity='.5'/%3E%3C/svg%3E">
+<!-- El manifest se construye en JS (objeto MANIFIESTO) y se inyecta como data URI -->
+<link rel="manifest" id="enlace-manifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   BOLA NEGRA NIGHT · estilos
+   Estética: cine negro + Lorca. Mobile first (320px → 480px).
+   ========================================================= */
+:root{
+  --negro:#0a0a0a;
+  --negro-tinta:#121011;
+  --rojo:#8b1a1a;
+  --dorado:#c9a227;
+  --dorado-tenue:rgba(201,162,39,.18);
+  --hueso:#f5f0e6;
+  --hueso-tenue:#bdb6a8;
+  --verde:#1e5b39;
+  --verde-borde:#4caf7d;
+  --rojo-error:#7a1a1a;
+  --rojo-borde:#d96a6a;
+  --linea:rgba(201,162,39,.16);
+  --radio:16px;
+  --alto-barra:74px;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--negro);
+  color:var(--hueso);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.55;
+  font-weight:400;
+  min-height:100vh;
+  min-height:100dvh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+/* Halos sutiles de luz sobre el negro */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background:
+    radial-gradient(60% 38% at 50% -6%,rgba(139,26,26,.30),transparent 70%),
+    radial-gradient(46% 30% at 88% 104%,rgba(201,162,39,.10),transparent 72%),
+    radial-gradient(46% 30% at 6% 96%,rgba(139,26,26,.14),transparent 72%);
+}
+button,input{font-family:inherit}
+button{cursor:pointer}
+a{color:var(--dorado)}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--dorado);outline-offset:3px;border-radius:6px}
+
+/* ---------- Estructura ---------- */
+.app{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:480px;
+  margin:0 auto;
+  min-height:100dvh;
+  padding-bottom:calc(var(--alto-barra) + env(safe-area-inset-bottom));
+}
+
+/* ---------- Cabecera ---------- */
+.cabecera{
+  padding:calc(20px + env(safe-area-inset-top)) 18px 6px;
+  text-align:center;
+}
+.cabecera__orla{
+  font-size:10.5px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--hueso-tenue);
+}
+.cabecera__titulo{
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:clamp(25px,8vw,31px);
+  line-height:1.12;
+  letter-spacing:.01em;
+  margin-top:6px;
+}
+.cabecera__titulo em{
+  display:block;
+  font-style:italic;
+  font-weight:500;
+  color:var(--dorado);
+  font-size:.86em;
+}
+.cabecera__sub{
+  margin-top:8px;
+  font-size:13px;
+  font-weight:300;
+  color:var(--hueso-tenue);
+}
+.cabecera__filete{
+  width:58px;
+  height:1px;
+  margin:14px auto 0;
+  background:linear-gradient(90deg,transparent,var(--dorado),transparent);
+}
+
+/* ---------- Paneles / pestañas ---------- */
+.panel{
+  display:none;
+  padding:6px 18px 26px;
+}
+.panel.activo{
+  display:block;
+  animation:entrarPanel .2s ease both;
+}
+@keyframes entrarPanel{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:none}
+}
+.vista[hidden]{display:none}
+
+/* ---------- Tipografía de contenido ---------- */
+.eyebrow{
+  font-size:10.5px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--dorado);
+  font-weight:500;
+}
+.titulo-panel{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(21px,6.2vw,25px);
+  line-height:1.22;
+  margin:8px 0 10px;
+  letter-spacing:.005em;
+}
+.texto{
+  font-size:15px;
+  font-weight:300;
+  color:var(--hueso-tenue);
+  line-height:1.62;
+}
+.texto + .texto{margin-top:10px}
+.cita{
+  margin-top:16px;
+  padding-left:14px;
+  border-left:2px solid var(--rojo);
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:16px;
+  line-height:1.5;
+  color:var(--hueso);
+}
+
+/* ---------- Botones ---------- */
+.boton{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:48px;
+  padding:12px 22px;
+  border-radius:999px;
+  border:1px solid transparent;
+  font-size:15px;
+  font-weight:500;
+  letter-spacing:.02em;
+  color:var(--hueso);
+  background:transparent;
+  transition:background .18s ease,color .18s ease,transform .12s ease,border-color .18s ease,box-shadow .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.boton:active{transform:scale(.975)}
+.boton--principal{
+  width:100%;
+  margin-top:18px;
+  background:linear-gradient(180deg,#a02020,#8b1a1a);
+  border-color:rgba(201,162,39,.45);
+  box-shadow:0 10px 26px rgba(139,26,26,.32);
+  font-size:16px;
+}
+.boton--principal:hover{background:linear-gradient(180deg,#b32424,#961d1d)}
+.boton--fantasma{
+  border-color:var(--linea);
+  min-height:48px;
+  padding:10px 18px;
+  font-size:13.5px;
+  color:var(--hueso-tenue);
+  background:rgba(255,255,255,.02);
+}
+.boton--fantasma:hover{color:var(--dorado);border-color:var(--dorado-tenue)}
+
+/* ---------- Trivia ---------- */
+.marca-mejor{
+  margin-top:14px;
+  font-size:13px;
+  color:var(--hueso-tenue);
+}
+.marca-mejor strong{color:var(--dorado);font-weight:600}
+.progreso{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:2px 0 16px;
+}
+.progreso__texto{
+  font-family:var(--serif);
+  font-size:14px;
+  color:var(--dorado);
+  min-width:34px;
+}
+.barra{
+  flex:1;
+  height:4px;
+  border-radius:999px;
+  background:rgba(245,240,230,.12);
+  overflow:hidden;
+}
+.barra__relleno{
+  height:100%;
+  width:0;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--dorado),#e2c25a);
+  transition:width .3s ease;
+}
+.opciones{display:grid;gap:10px}
+.opcion{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  min-height:54px;
+  padding:12px 14px;
+  text-align:left;
+  font-size:15px;
+  font-weight:400;
+  line-height:1.35;
+  color:var(--hueso);
+  background:linear-gradient(160deg,#151314,#101010);
+  border:1px solid var(--linea);
+  border-radius:14px;
+  transition:border-color .18s ease,background .18s ease,transform .12s ease,opacity .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.opcion:hover{border-color:rgba(201,162,39,.4)}
+.opcion:active{transform:scale(.99)}
+.opcion__letra{
+  flex:0 0 26px;
+  height:26px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  border:1px solid var(--linea);
+  font-family:var(--serif);
+  font-size:13px;
+  color:var(--dorado);
+}
+.opcion.correcta{
+  background:linear-gradient(160deg,rgba(30,91,57,.55),rgba(30,91,57,.25));
+  border-color:var(--verde-borde);
+}
+.opcion.correcta .opcion__letra{border-color:var(--verde-borde);color:var(--hueso)}
+.opcion.incorrecta{
+  background:linear-gradient(160deg,rgba(122,26,26,.55),rgba(122,26,26,.22));
+  border-color:var(--rojo-borde);
+}
+.opcion.incorrecta .opcion__letra{border-color:var(--rojo-borde);color:var(--hueso)}
+.opciones.bloqueadas .opcion{cursor:default}
+.opciones.bloqueadas .opcion:not(.correcta):not(.incorrecta){opacity:.45}
+.dato{
+  min-height:22px;
+  margin-top:14px;
+  font-size:13px;
+  font-weight:300;
+  color:var(--hueso-tenue);
+  line-height:1.5;
+}
+.perfil__icono{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  margin-bottom:14px;
+  border:1px solid var(--dorado-tenue);
+  background:radial-gradient(circle at 35% 30%,rgba(201,162,39,.35),rgba(10,10,10,.9));
+  font-family:var(--serif);
+  font-size:20px;
+  color:var(--dorado);
+}
+
+/* ---------- Timeline ---------- */
+.contador-conexiones{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:14px;
+  padding:11px 14px;
+  border:1px solid var(--linea);
+  border-radius:12px;
+  background:rgba(201,162,39,.05);
+}
+.contador-conexiones__texto{
+  font-size:12.5px;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--hueso-tenue);
+}
+.contador-conexiones__valor{
+  font-family:var(--serif);
+  font-size:15px;
+  color:var(--dorado);
+  white-space:nowrap;
+}
+.timeline{display:grid;gap:14px}
+.hito{
+  position:relative;
+  border:1px solid var(--linea);
+  border-radius:var(--radio);
+  background:linear-gradient(165deg,#151213,#0e0e0f 62%);
+  box-shadow:0 14px 34px rgba(0,0,0,.42);
+  overflow:hidden;
+  transition:border-color .22s ease,box-shadow .22s ease,transform .18s ease;
+}
+.hito::before{
+  content:"";
+  position:absolute;
+  left:0;top:0;bottom:0;
+  width:2px;
+  background:linear-gradient(180deg,transparent,var(--rojo),transparent);
+  opacity:.8;
+}
+.hito:hover{border-color:rgba(201,162,39,.32)}
+.hito.abierta{border-color:rgba(201,162,39,.45);box-shadow:0 18px 42px rgba(0,0,0,.55)}
+.hito.vista{border-color:rgba(201,162,39,.6)}
+.hito__cabecera{
+  display:block;
+  width:100%;
+  padding:16px 16px 12px;
+  text-align:left;
+  background:none;
+  border:0;
+  color:inherit;
+  -webkit-tap-highlight-color:transparent;
+}
+.hito__año{
+  font-family:var(--serif);
+  font-size:clamp(34px,11vw,44px);
+  font-weight:700;
+  line-height:1;
+  letter-spacing:.01em;
+  color:var(--hueso);
+}
+.hito.abierta .hito__año,
+.hito.vista .hito__año{color:var(--dorado)}
+.hito__titulo{
+  margin-top:8px;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:16px;
+  color:var(--dorado);
+}
+.hito__resumen{
+  margin-top:8px;
+  font-size:14px;
+  font-weight:300;
+  line-height:1.58;
+  color:var(--hueso-tenue);
+}
+.hito__flecha{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-top:10px;
+  font-size:11.5px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:rgba(245,240,230,.45);
+}
+.hito__flecha svg{
+  width:13px;height:13px;
+  transition:transform .25s ease;
+  stroke:currentColor;fill:none;stroke-width:2;
+}
+.hito.abierta .hito__flecha svg{transform:rotate(180deg)}
+.hito__detalle{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .3s ease;
+}
+.hito__detalle-interior{
+  padding:2px 16px 4px;
+  border-top:1px solid rgba(201,162,39,.1);
+  margin:0 16px;
+  padding-left:0;
+  padding-right:0;
+}
+.hito__detalle-interior p{
+  font-size:14px;
+  font-weight:300;
+  line-height:1.62;
+  color:var(--hueso-tenue);
+  margin-top:10px;
+}
+.hito__pie{
+  padding:12px 16px 16px;
+}
+.marcador{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  min-height:48px;
+  padding:10px 14px;
+  border-radius:12px;
+  border:1px solid var(--linea);
+  background:rgba(255,255,255,.02);
+  color:var(--hueso-tenue);
+  font-size:13.5px;
+  font-weight:500;
+  transition:color .18s ease,border-color .18s ease,background .18s ease,transform .12s ease;
+}
+.marcador:hover{color:var(--dorado);border-color:rgba(201,162,39,.4)}
+.marcador:active{transform:scale(.99)}
+.marcador__check{
+  width:18px;height:18px;
+  border-radius:50%;
+  border:1px solid currentColor;
+  display:grid;
+  place-items:center;
+  font-size:11px;
+  line-height:1;
+}
+.marcador[aria-pressed="true"]{
+  color:var(--dorado);
+  border-color:rgba(201,162,39,.65);
+  background:rgba(201,162,39,.1);
+}
+/* ---------- Reparto ---------- */
+.filtros{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:12px;
+}
+.pildora{
+  min-height:44px;
+  padding:9px 14px;
+  border-radius:999px;
+  border:1px solid var(--linea);
+  background:rgba(255,255,255,.02);
+  color:var(--hueso-tenue);
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:.03em;
+  transition:color .18s ease,border-color .18s ease,background .18s ease,transform .12s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.pildora:hover{color:var(--dorado)}
+.pildora:active{transform:scale(.97)}
+.pildora[aria-pressed="true"]{
+  color:#0a0a0a;
+  background:linear-gradient(180deg,#dcb43c,var(--dorado));
+  border-color:var(--dorado);
+  font-weight:600;
+}
+.buscador{
+  display:block;
+  width:100%;
+  min-height:48px;
+  margin-bottom:16px;
+  padding:12px 15px;
+  border-radius:12px;
+  border:1px solid var(--linea);
+  background:#121011;
+  color:var(--hueso);
+  font-size:16px;
+  font-weight:300;
+  -webkit-appearance:none;
+  appearance:none;
+}
+.buscador::placeholder{color:rgba(245,240,230,.4)}
+.buscador:focus{border-color:rgba(201,162,39,.55);outline:none;box-shadow:0 0 0 3px rgba(201,162,39,.14)}
+.reparto{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.ficha{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  min-width:0;
+  padding:14px 12px 12px;
+  text-align:left;
+  border:1px solid var(--linea);
+  border-radius:14px;
+  background:radial-gradient(120% 90% at 20% 0%,rgba(139,26,26,.24),transparent 68%),
+             linear-gradient(160deg,#151213,#0d0d0e);
+  color:var(--hueso);
+  transition:border-color .2s ease,transform .14s ease,box-shadow .2s ease,opacity .2s ease;
+  animation:aparecerFicha .24s ease both;
+  -webkit-tap-highlight-color:transparent;
+}
+@keyframes aparecerFicha{
+  from{opacity:0;transform:translateY(6px) scale(.98)}
+  to{opacity:1;transform:none}
+}
+.ficha:hover{border-color:rgba(201,162,39,.4)}
+.ficha:active{transform:scale(.985)}
+.ficha__inicial{
+  width:46px;height:46px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-family:var(--serif);
+  font-size:20px;
+  color:var(--dorado);
+  border:1px solid rgba(201,162,39,.35);
+  background:radial-gradient(circle at 34% 26%,rgba(201,162,39,.28),rgba(10,10,10,.95));
+  box-shadow:inset 0 0 18px rgba(0,0,0,.6);
+}
+.ficha__nombre{
+  font-family:var(--serif);
+  font-size:17px;
+  line-height:1.2;
+  font-weight:500;
+}
+.ficha__actor{
+  font-size:12px;
+  letter-spacing:.02em;
+  color:var(--dorado);
+  line-height:1.35;
+}
+.ficha__rol{
+  font-size:12.5px;
+  font-weight:300;
+  line-height:1.45;
+  color:var(--hueso-tenue);
+}
+.etiqueta{
+  align-self:flex-start;
+  margin-top:auto;
+  padding:3px 8px;
+  border-radius:999px;
+  border:1px solid rgba(245,240,230,.18);
+  font-size:10.5px;
+  letter-spacing:.12em;
+  color:var(--hueso-tenue);
+}
+.etiqueta--1932{border-color:rgba(201,162,39,.4);color:#d9bd63}
+.etiqueta--1937{border-color:rgba(217,106,106,.45);color:#e39595}
+.etiqueta--2017{border-color:rgba(120,170,220,.4);color:#9dc3e6}
+.vacio{
+  padding:22px 8px;
+  text-align:center;
+  font-size:14px;
+  font-weight:300;
+  color:var(--hueso-tenue);
+}
+/* ---------- Hoja inferior (detalle de personaje) ---------- */
+.hoja-fondo{
+  position:fixed;
+  inset:0;
+  z-index:60;
+  background:rgba(0,0,0,.72);
+  -webkit-backdrop-filter:blur(3px);
+  backdrop-filter:blur(3px);
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .24s ease,visibility .24s ease;
+}
+.hoja-fondo.abierto{opacity:1;visibility:visible}
+.hoja{
+  position:fixed;
+  left:50%;
+  bottom:0;
+  z-index:61;
+  width:100%;
+  max-width:480px;
+  max-height:82dvh;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  padding:10px 20px calc(22px + env(safe-area-inset-bottom));
+  border-top:1px solid rgba(201,162,39,.35);
+  border-radius:22px 22px 0 0;
+  background:linear-gradient(180deg,#191415,#0d0c0d 65%);
+  box-shadow:0 -20px 50px rgba(0,0,0,.65);
+  transform:translate(-50%,102%);
+  visibility:hidden;
+  transition:transform .3s cubic-bezier(.22,.85,.25,1),visibility .3s ease;
+}
+.hoja.abierta{transform:translate(-50%,0);visibility:visible}
+.hoja__asa{
+  width:42px;height:4px;
+  border-radius:999px;
+  margin:0 auto 16px;
+  background:rgba(245,240,230,.25);
+}
+.hoja__cabecera{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.hoja__inicial{
+  flex:0 0 52px;
+  height:52px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-family:var(--serif);
+  font-size:22px;
+  color:var(--dorado);
+  border:1px solid rgba(201,162,39,.4);
+  background:radial-gradient(circle at 34% 26%,rgba(201,162,39,.32),rgba(10,10,10,.95));
+}
+.hoja__nombre{
+  font-family:var(--serif);
+  font-size:22px;
+  line-height:1.15;
+  font-weight:500;
+}
+.hoja__actor{
+  margin-top:3px;
+  font-size:12.5px;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--dorado);
+}
+.hoja__rol{
+  margin-top:14px;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:17px;
+  color:var(--hueso);
+}
+.hoja__desc{
+  margin-top:10px;
+  font-size:14.5px;
+  font-weight:300;
+  line-height:1.66;
+  color:var(--hueso-tenue);
+}
+.hoja__pie{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-top:18px;
+}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:calc(var(--alto-barra) + 18px + env(safe-area-inset-bottom));
+  z-index:80;
+  max-width:calc(100% - 36px);
+  padding:11px 18px;
+  border-radius:999px;
+  border:1px solid rgba(201,162,39,.45);
+  background:rgba(20,16,16,.96);
+  box-shadow:0 12px 30px rgba(0,0,0,.6);
+  color:var(--hueso);
+  font-size:13px;
+  font-weight:400;
+  text-align:center;
+  opacity:0;
+  transform:translate(-50%,14px);
+  pointer-events:none;
+  transition:opacity .22s ease,transform .22s ease;
+}
+.toast.visible{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Barra inferior de pestañas ---------- */
+.tabbar{
+  position:fixed;
+  left:0;right:0;bottom:0;
+  z-index:50;
+  padding:6px 10px calc(6px + env(safe-area-inset-bottom));
+  background:rgba(8,8,9,.94);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border-top:1px solid rgba(201,162,39,.2);
+}
+.tabbar__interior{
+  width:100%;
+  max-width:480px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+}
+.tab{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  min-height:58px;
+  padding:8px 2px;
+  border:0;
+  border-radius:12px;
+  background:transparent;
+  color:var(--hueso-tenue);
+  font-size:11.5px;
+  font-weight:500;
+  letter-spacing:.05em;
+  transition:color .2s ease,background .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.tab::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:50%;
+  width:26px;
+  height:2px;
+  border-radius:999px;
+  background:var(--dorado);
+  transform:translateX(-50%) scaleX(0);
+  transform-origin:center;
+  transition:transform .24s ease;
+}
+.tab svg{
+  width:21px;height:21px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transition:transform .2s ease;
+}
+.tab:hover{color:var(--hueso)}
+.tab[aria-selected="true"]{color:var(--dorado)}
+.tab[aria-selected="true"]::before{transform:translateX(-50%) scaleX(1)}
+.tab[aria-selected="true"] svg{transform:translateY(-1px)}
+.tab:active svg{transform:scale(.94)}
+
+/* ---------- Utilidades ---------- */
+.sr-solo{
+  position:absolute;
+  width:1px;height:1px;
+  padding:0;margin:-1px;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  white-space:nowrap;
+  border:0;
+}
+.firma{
+  margin-top:22px;
+  padding-top:14px;
+  border-top:1px solid rgba(201,162,39,.12);
+  text-align:center;
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:rgba(245,240,230,.35);
+}
+
+/* ---------- Escritorio: centrado tipo "teléfono" ---------- */
+@media (min-width:560px){
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    border-left:1px solid rgba(201,162,39,.08);
+    border-right:1px solid rgba(201,162,39,.08);
+    max-width:480px;
+    margin:0 auto;
+  }
+  .app{padding-top:0}
+  .hoja{border-radius:22px 22px 0 0}
+}
+
+/* ---------- Accesibilidad: movimiento reducido ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="cabecera">
+    <p class="cabecera__orla">Cena &amp; cine · 155 min</p>
+    <h1 class="cabecera__titulo">Bola Negra<em>night</em></h1>
+    <p class="cabecera__sub">Lorca, el amor oscuro y tres tiempos</p>
+    <div class="cabecera__filete"></div>
+  </header>
+
+  <main id="contenido">
+    <!-- ============ PESTAÑA 1 · TRIVIA ============ -->
+    <section class="panel activo" id="panel-trivia" role="tabpanel" aria-labelledby="tab-trivia" tabindex="0">
+      <!-- Vista: inicio -->
+      <div class="vista" id="trivia-inicio">
+        <p class="eyebrow">LorcaCheck · 6 preguntas</p>
+        <h2 class="titulo-panel">¿Cuánto de Lorca llevas dentro?</h2>
+        <p class="texto">Seis preguntas sobre el poeta, el amor oscuro y la memoria. Sin prisa: al responder, la opción correcta se ilumina en verde.</p>
+        <p class="marca-mejor" id="trivia-mejor" hidden></p>
+        <button class="boton boton--principal" id="trivia-empezar" type="button">Empezar</button>
+        <p class="firma">Federico García Lorca · 1898 – 1936</p>
+      </div>
+
+      <!-- Vista: juego -->
+      <div class="vista" id="trivia-juego" hidden>
+        <div class="progreso">
+          <span class="progreso__texto" id="trivia-contador">1/6</span>
+          <div class="barra" role="progressbar" id="trivia-barra" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-label="Progreso de la trivia">
+            <div class="barra__relleno" id="trivia-relleno"></div>
+          </div>
+        </div>
+        <h2 class="titulo-panel" id="trivia-pregunta">&nbsp;</h2>
+        <div class="opciones" id="trivia-opciones"></div>
+        <p class="dato" id="trivia-dato" aria-live="polite"></p>
+      </div>
+
+      <!-- Vista: resultado -->
+      <div class="vista" id="trivia-final" hidden>
+        <p class="eyebrow" id="final-puntos">&nbsp;</p>
+        <div class="perfil__icono" id="final-icono" aria-hidden="true">✶</div>
+        <h2 class="titulo-panel" id="final-perfil">&nbsp;</h2>
+        <p class="texto" id="final-texto"></p>
+        <p class="cita" id="final-cita"></p>
+        <p class="marca-mejor" id="final-mejor"></p>
+        <button class="boton boton--principal" id="trivia-reiniciar" type="button">Volver a jugar</button>
+        <p class="firma">Guarda el móvil y mirad la pantalla grande</p>
+      </div>
+    </section>
+
+    <!-- ============ PESTAÑA 2 · TIMELINE ============ -->
+    <section class="panel" id="panel-timeline" role="tabpanel" aria-labelledby="tab-timeline" tabindex="0" hidden>
+      <p class="eyebrow">Tres tiempos</p>
+      <h2 class="titulo-panel">Un deseo que atraviesa el siglo</h2>
+      <p class="texto">La película entreteje tres historias: 1932, 1937 y 2017. Toca cada año para leerlo con calma y marca las conexiones que vayas descubriendo.</p>
+      <div class="contador-conexiones" style="margin-top:16px">
+        <span class="contador-conexiones__texto">Conexiones descubiertas</span>
+        <span class="contador-conexiones__valor" id="conexiones-valor">0/3</span>
+      </div>
+      <div class="timeline" id="timeline"></div>
+      <p class="firma">Los textos son atmosféricos: sin spoilers</p>
+    </section>
+
+    <!-- ============ PESTAÑA 3 · REPARTO ============ -->
+    <section class="panel" id="panel-reparto" role="tabpanel" aria-labelledby="tab-reparto" tabindex="0" hidden>
+      <p class="eyebrow">Quién es quién</p>
+      <h2 class="titulo-panel">Seis rostros, tres épocas</h2>
+      <p class="texto">Los nombres de los personajes son invenciones de esta guía para orientarte durante la película. Toca una ficha para leer su retrato completo.</p>
+
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por época" style="margin-top:16px">
+        <button class="pildora" type="button" data-epoca="todos" aria-pressed="true">Todos</button>
+        <button class="pildora" type="button" data-epoca="1932" aria-pressed="false">1932</button>
+        <button class="pildora" type="button" data-epoca="1937" aria-pressed="false">1937</button>
+        <button class="pildora" type="button" data-epoca="2017" aria-pressed="false">2017</button>
+      </div>
+
+      <label class="sr-solo" for="buscador">Buscar por personaje o intérprete</label>
+      <input class="buscador" id="buscador" type="search" inputmode="search" autocomplete="off" placeholder="Buscar personaje o intérprete…">
+
+      <div class="reparto" id="reparto"></div>
+      <p class="vacio" id="reparto-vacio" hidden>No hay nadie con ese nombre en esta noche.</p>
+      <p class="firma">Retratos escritos para esta guía</p>
+    </section>
+  </main>
+</div>
+
+<!-- ============ Barra inferior de pestañas ============ -->
+<nav class="tabbar" role="tablist" aria-label="Secciones de la app">
+  <div class="tabbar__interior">
+    <button class="tab" id="tab-trivia" role="tab" type="button" aria-selected="true"
+            aria-controls="panel-trivia" aria-label="Trivia LorcaCheck" tabindex="0">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M9.3 9.1a2.8 2.8 0 1 1 4 2.5c-.9.5-1.3 1.1-1.3 2"></path>
+        <path d="M12 17.2h.01"></path>
+      </svg>
+      <span>Trivia</span>
+    </button>
+    <button class="tab" id="tab-timeline" role="tab" type="button" aria-selected="false"
+            aria-controls="panel-timeline" aria-label="Línea temporal 1932, 1937 y 2017" tabindex="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 7.3V12l3.2 1.9"></path>
+      </svg>
+      <span>Timeline</span>
+    </button>
+    <button class="tab" id="tab-reparto" role="tab" type="button" aria-selected="false"
+            aria-controls="panel-reparto" aria-label="Quién es quién en el reparto" tabindex="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="9.2" cy="8.6" r="3.1"></circle>
+        <path d="M3.4 19c.5-2.9 2.8-4.7 5.8-4.7s5.3 1.8 5.8 4.7"></path>
+        <path d="M15.7 6.2a3.1 3.1 0 0 1 0 6"></path>
+        <path d="M16.9 14.7c2.1.5 3.4 2.1 3.8 4.3"></path>
+      </svg>
+      <span>Reparto</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ Hoja inferior de detalle ============ -->
+<div class="hoja-fondo" id="hoja-fondo"></div>
+<aside class="hoja" id="hoja" role="dialog" aria-modal="true" aria-labelledby="hoja-nombre" aria-describedby="hoja-desc" aria-hidden="true">
+  <div class="hoja__asa" aria-hidden="true"></div>
+  <div class="hoja__cabecera">
+    <div class="hoja__inicial" id="hoja-inicial" aria-hidden="true">A</div>
+    <div>
+      <h2 class="hoja__nombre" id="hoja-nombre">&nbsp;</h2>
+      <p class="hoja__actor" id="hoja-actor"></p>
+    </div>
+  </div>
+  <p class="hoja__rol" id="hoja-rol"></p>
+  <p class="hoja__desc" id="hoja-desc"></p>
+  <div class="hoja__pie">
+    <span class="etiqueta" id="hoja-epoca"></span>
+    <button class="boton boton--fantasma" id="hoja-cerrar" type="button" style="flex:1">Cerrar</button>
+  </div>
+</aside>
+
+<!-- ============ Avisos suaves ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   BOLA NEGRA NIGHT · aplicación
+   HTML + CSS + JS vanilla, sin dependencias ni backend.
+   Estado persistente en localStorage (prefijo "bnn_").
+   ========================================================= */
+'use strict';
+
+/* ---------------------------------------------------------
+   0. Manifest inline (objeto JS → data URI en base64)
+   --------------------------------------------------------- */
+(function inyectarManifiesto(){
+  var icono = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230a0a0a'/%3E%3Ccircle cx='256' cy='256' r='150' fill='%23000000' stroke='%23c9a227' stroke-width='14'/%3E%3Ccircle cx='200' cy='192' r='26' fill='%23f5f0e6' opacity='.45'/%3E%3C/svg%3E";
+  var manifiesto = {
+    name: 'Bola Negra Night',
+    short_name: 'Bola Negra',
+    description: 'Cena y cine en torno a «La bola negra» y el amor oscuro de Federico García Lorca.',
+    lang: 'es',
+    start_url: './',
+    scope: './',
+    display: 'standalone',
+    orientation: 'portrait',
+    background_color: '#0a0a0a',
+    theme_color: '#0a0a0a',
+    icons: [
+      { src: icono, sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+      { src: icono, sizes: 'any', type: 'image/svg+xml', purpose: 'maskable' }
+    ]
+  };
+  try {
+    var json = JSON.stringify(manifiesto);
+    var base64 = btoa(unescape(encodeURIComponent(json)));
+    var enlace = document.getElementById('enlace-manifest');
+    if (enlace) enlace.href = 'data:application/manifest+json;base64,' + base64;
+  } catch (e) {
+    /* Si el navegador no soporta data URIs, la app funciona igual */
+  }
+})();
+
+/* Icono para iOS ("Añadir a pantalla de inicio"): se dibuja con canvas */
+(function crearIconoTactil(){
+  try {
+    var lienzo = document.createElement('canvas');
+    lienzo.width = lienzo.height = 180;
+    var ctx = lienzo.getContext('2d');
+    if (!ctx) return;
+    ctx.fillStyle = '#0a0a0a';
+    ctx.fillRect(0, 0, 180, 180);
+    ctx.beginPath();
+    ctx.arc(90, 90, 54, 0, Math.PI * 2);
+    ctx.fillStyle = '#000000';
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#c9a227';
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(72, 72, 9, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(245,240,230,.4)';
+    ctx.fill();
+    var enlace = document.createElement('link');
+    enlace.rel = 'apple-touch-icon';
+    enlace.href = lienzo.toDataURL('image/png');
+    document.head.appendChild(enlace);
+  } catch (e) {
+    /* silencio: no es crítico */
+  }
+})();
+
+/* ---------------------------------------------------------
+   1. Utilidades (almacenamiento, texto y avisos)
+   --------------------------------------------------------- */
+var CLAVES = {
+  mejorMarca: 'bnn_trivia_best',
+  conexiones: 'bnn_conexiones'
+};
+
+function leerNumero(clave, porDefecto) {
+  try {
+    var crudo = localStorage.getItem(clave);
+    var numero = parseInt(crudo, 10);
+    return isNaN(numero) ? porDefecto : numero;
+  } catch (e) {
+    return porDefecto;
+  }
+}
+
+function guardarNumero(clave, valor) {
+  try { localStorage.setItem(clave, String(valor)); } catch (e) { /* modo privado */ }
+}
+
+function leerLista(clave, porDefecto) {
+  try {
+    var crudo = localStorage.getItem(clave);
+    if (!crudo) return porDefecto;
+    var datos = JSON.parse(crudo);
+    return Array.isArray(datos) ? datos : porDefecto;
+  } catch (e) {
+    return porDefecto;
+  }
+}
+
+function guardarLista(clave, lista) {
+  try { localStorage.setItem(clave, JSON.stringify(lista)); } catch (e) { /* modo privado */ }
+}
+
+/* Escapa texto antes de usarlo con innerHTML */
+function escapar(texto) {
+  return String(texto)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/* Baraja una copia de la lista (Fisher-Yates) */
+function barajar(lista) {
+  var copia = lista.slice();
+  for (var i = copia.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var temporal = copia[i];
+    copia[i] = copia[j];
+    copia[j] = temporal;
+  }
+  return copia;
+}
+
+/* Toast propio: nunca alert() ni confirm() */
+var temporizadorToast = null;
+function mostrarToast(mensaje) {
+  var toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.textContent = mensaje;
+  toast.classList.add('visible');
+  if (temporizadorToast) clearTimeout(temporizadorToast);
+  temporizadorToast = setTimeout(function(){
+    toast.classList.remove('visible');
+  }, 2200);
+}
+
+/* ---------------------------------------------------------
+   2. Pestañas
+   --------------------------------------------------------- */
+function iniciarPestanas() {
+  var botones = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+
+  botones.forEach(function(boton){
+    boton.addEventListener('click', function(){
+      activarPestana(boton.id);
+    });
+    boton.addEventListener('keydown', function(evento){
+      var posicion = botones.indexOf(boton);
+      var destino = null;
+      if (evento.key === 'ArrowRight') destino = botones[(posicion + 1) % botones.length];
+      if (evento.key === 'ArrowLeft') destino = botones[(posicion - 1 + botones.length) % botones.length];
+      if (evento.key === 'Home') destino = botones[0];
+      if (evento.key === 'End') destino = botones[botones.length - 1];
+      if (destino) {
+        evento.preventDefault();
+        activarPestana(destino.id);
+        destino.focus();
+      }
+    });
+  });
+}
+
+function activarPestana(idBoton) {
+  var botones = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  botones.forEach(function(boton){
+    var activo = boton.id === idBoton;
+    var panel = document.getElementById(boton.getAttribute('aria-controls'));
+    boton.setAttribute('aria-selected', activo ? 'true' : 'false');
+    boton.setAttribute('tabindex', activo ? '0' : '-1');
+    if (!panel) return;
+    if (activo) {
+      panel.hidden = false;
+      panel.classList.remove('activo');
+      /* reinicia la animación de entrada del panel */
+      void panel.offsetWidth;
+      panel.classList.add('activo');
+    } else {
+      panel.classList.remove('activo');
+      panel.hidden = true;
+    }
+  });
+  /* Al cambiar de pestaña, volvemos arriba de la página */
+  if (typeof window.scrollTo === 'function') {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+}
+
+/* ---------------------------------------------------------
+   3. Datos de la trivia
+   Contenido temático y verificable (nada de datos de trama).
+   --------------------------------------------------------- */
+var PREGUNTAS = [
+  {
+    pregunta: '¿Quién escribió los Sonetos del amor oscuro?',
+    opciones: ['Federico García Lorca', 'Antonio Machado', 'Luis Cernuda', 'Rafael Alberti'],
+    correcta: 'Federico García Lorca',
+    dato: 'Lorca los escribió entre 1935 y 1936. Se publicaron completos muchos años después, en 1984.'
+  },
+  {
+    pregunta: '¿En qué pueblo de Granada nació Federico García Lorca?',
+    opciones: ['Fuente Vaqueros', 'Víznar', 'Alfacar', 'Íllora'],
+    correcta: 'Fuente Vaqueros',
+    dato: 'Nació en 1898 en Fuente Vaqueros, en una casa de campo entre chopos y agua.'
+  },
+  {
+    pregunta: '¿A qué generación poética pertenece Lorca?',
+    opciones: ['Generación del 27', 'Generación del 98', 'Generación del 14', 'Modernismo'],
+    correcta: 'Generación del 27',
+    dato: 'La del 27 mezcló la tradición popular con las vanguardias: una constelación de poetas irrepetible.'
+  },
+  {
+    pregunta: '¿Qué guerra marca el contexto de 1937 en España?',
+    opciones: ['La Guerra Civil', 'La Primera Guerra Mundial', 'La Guerra de Cuba', 'La Guerra de Marruecos'],
+    correcta: 'La Guerra Civil',
+    dato: 'La Guerra Civil (1936-1939) parte el país en dos. Lorca fue asesinado en agosto de 1936.'
+  },
+  {
+    pregunta: '¿Qué tema une deseo y muerte en la obra lorquiana?',
+    opciones: [
+      'El amor oscuro: deseo, prohibición y sombra',
+      'La nostalgia del mar',
+      'La vida tranquila del campo',
+      'El progreso de las máquinas'
+    ],
+    correcta: 'El amor oscuro: deseo, prohibición y sombra',
+    dato: 'El amor oscuro es el deseo que no puede decirse: hermoso y condenado a la vez.'
+  },
+  {
+    pregunta: '¿Qué es el duende en la teoría de Lorca?',
+    opciones: [
+      'Una fuerza oscura que hace temblar el arte',
+      'Un personaje de La casa de Bernarda Alba',
+      'Un verso de ocho sílabas',
+      'Un baile tradicional granadino'
+    ],
+    correcta: 'Una fuerza oscura que hace temblar el arte',
+    dato: 'Lorca lo describió en 1933: el duende no se aprende, aparece cuando alguien se atreve.'
+  }
+];
+
+var PERFILES = [
+  {
+    minimo: 5,
+    nombre: 'Alma lorquiana',
+    icono: '✶',
+    texto: 'Llevas el duende dentro. Te emociona lo que tiembla, lo que no se explica del todo, lo que se dice a media voz. Sabes que el deseo y la muerte caminan juntos y que la belleza, a veces, también duele. Esta noche vas a reconocer cada sombra en la pantalla.',
+    cita: '«Lo oscuro no es lo que no se ve: es lo que no se puede decir.»'
+  },
+  {
+    minimo: 3,
+    nombre: 'Lector cómplice',
+    icono: '❧',
+    texto: 'Tienes intuición y curiosidad, que son las dos mejores herramientas para entrar en Lorca. No necesitas sabértelo todo: te basta con escuchar cómo suena una frase y dejarte llevar por ella. En la sala, fíjate en las cartas y en las manos de los personajes.',
+    cita: '«Quien escucha a media voz entiende más de lo que se le cuenta.»'
+  },
+  {
+    minimo: 0,
+    nombre: 'Espíritu inquieto',
+    icono: '◑',
+    texto: 'Vienes a dejarte sorprender, y eso ya es una forma de sensibilidad. Lorca escribió para lectores así: los que llegan sin manual y salen con una herida luminosa. Guarda una pregunta para el final de la película; seguro que la película te la devuelve.',
+    cita: '«No hace falta entender el poema: basta con que el poema te entienda a ti.»'
+  }
+];
+
+/* ---------------------------------------------------------
+   4. Trivia (LorcaCheck)
+   --------------------------------------------------------- */
+var estadoTrivia = { indice: 0, aciertos: 0, bloqueado: false, preguntas: [], opciones: [] };
+
+function iniciarTrivia() {
+  estadoTrivia = {
+    indice: 0,
+    aciertos: 0,
+    bloqueado: false,
+    preguntas: barajar(PREGUNTAS),
+    opciones: []
+  };
+  mostrarVistaTrivia('juego');
+  pintarPregunta();
+}
+
+function mostrarVistaTrivia(cual) {
+  document.getElementById('trivia-inicio').hidden = (cual !== 'inicio');
+  document.getElementById('trivia-juego').hidden = (cual !== 'juego');
+  document.getElementById('trivia-final').hidden = (cual !== 'final');
+}
+
+/* Muestra "Tu mejor marca" en la portada de la trivia */
+function actualizarMejorMarca(contenedorId) {
+  var mejor = leerNumero(CLAVES.mejorMarca, 0);
+  var contenedor = document.getElementById(contenedorId);
+  if (!contenedor) return mejor;
+  if (mejor > 0) {
+    contenedor.hidden = false;
+    contenedor.innerHTML = 'Tu mejor marca: <strong>' + mejor + '/6</strong>';
+  } else {
+    contenedor.hidden = true;
+    contenedor.innerHTML = '';
+  }
+  return mejor;
+}
+
+function pintarPregunta() {
+  var total = estadoTrivia.preguntas.length;
+  var actual = estadoTrivia.preguntas[estadoTrivia.indice];
+  var numero = estadoTrivia.indice + 1;
+
+  document.getElementById('trivia-contador').textContent = numero + '/' + total;
+  document.getElementById('trivia-barra').setAttribute('aria-valuenow', String(numero));
+  document.getElementById('trivia-barra').setAttribute('aria-valuemax', String(total));
+  document.getElementById('trivia-relleno').style.width = ((numero - 1) / total * 100) + '%';
+  document.getElementById('trivia-pregunta').textContent = actual.pregunta;
+  document.getElementById('trivia-dato').textContent = '';
+
+  estadoTrivia.opciones = barajar(actual.opciones);
+  var contenedor = document.getElementById('trivia-opciones');
+  contenedor.innerHTML = '';
+  contenedor.classList.remove('bloqueadas');
+
+  estadoTrivia.opciones.forEach(function(opcion, posicion){
+    var boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'opcion';
+    boton.innerHTML = '<span class="opcion__letra">' +
+      String.fromCharCode(65 + posicion) + '</span><span>' + escapar(opcion) + '</span>';
+    boton.dataset.opcion = opcion;
+    boton.addEventListener('click', function(){
+      responderTrivia(boton, opcion);
+    });
+    contenedor.appendChild(boton);
+  });
+}
+
+function responderTrivia(boton, opcionElegida) {
+  if (estadoTrivia.bloqueado) return;
+  estadoTrivia.bloqueado = true;
+
+  var actual = estadoTrivia.preguntas[estadoTrivia.indice];
+  var acierto = (opcionElegida === actual.correcta);
+  var contenedor = document.getElementById('trivia-opciones');
+  contenedor.classList.add('bloqueadas');
+
+  var botones = Array.prototype.slice.call(contenedor.querySelectorAll('.opcion'));
+  botones.forEach(function(candidato){
+    if (candidato.dataset.opcion === actual.correcta) candidato.classList.add('correcta');
+  });
+  if (!acierto) boton.classList.add('incorrecta');
+
+  if (acierto) {
+    estadoTrivia.aciertos += 1;
+    document.getElementById('trivia-dato').textContent = 'Correcto. ' + actual.dato;
+  } else {
+    document.getElementById('trivia-dato').textContent = 'La respuesta era: ' + actual.correcta + '. ' + actual.dato;
+  }
+
+  /* A los 800 ms pasamos de pregunta */
+  setTimeout(function(){
+    estadoTrivia.bloqueado = false;
+    estadoTrivia.indice += 1;
+    if (estadoTrivia.indice >= estadoTrivia.preguntas.length) {
+      finalizarTrivia();
+    } else {
+      pintarPregunta();
+    }
+  }, 800);
+}
+
+function finalizarTrivia() {
+  var aciertos = estadoTrivia.aciertos;
+  var total = estadoTrivia.preguntas.length;
+  var perfil = PERFILES[PERFILES.length - 1];
+
+  for (var i = 0; i < PERFILES.length; i++) {
+    if (aciertos >= PERFILES[i].minimo) { perfil = PERFILES[i]; break; }
+  }
+
+  var mejorAnterior = leerNumero(CLAVES.mejorMarca, 0);
+  var record = aciertos > mejorAnterior;
+  if (record) guardarNumero(CLAVES.mejorMarca, aciertos);
+
+  document.getElementById('final-puntos').textContent = aciertos + ' de ' + total + ' aciertos';
+  document.getElementById('final-icono').textContent = perfil.icono;
+  document.getElementById('final-perfil').textContent = perfil.nombre;
+  document.getElementById('final-texto').textContent = perfil.texto;
+  document.getElementById('final-cita').textContent = perfil.cita + ' — Guía Bola Negra Night';
+
+  var marca = document.getElementById('final-mejor');
+  marca.hidden = false;
+  marca.innerHTML = record
+    ? '¡Nuevo récord! Tu mejor marca: <strong>' + aciertos + '/6</strong>'
+    : 'Tu mejor marca: <strong>' + Math.max(mejorAnterior, aciertos) + '/6</strong>';
+
+  mostrarVistaTrivia('final');
+  if (record) mostrarToast('Nuevo récord guardado');
+}
+
+function iniciarLogicaTrivia() {
+  actualizarMejorMarca('trivia-mejor');
+  document.getElementById('trivia-empezar').addEventListener('click', iniciarTrivia);
+  document.getElementById('trivia-reiniciar').addEventListener('click', function(){
+    mostrarVistaTrivia('inicio');
+    actualizarMejorMarca('trivia-mejor');
+  });
+}
+
+/* ---------------------------------------------------------
+   5. Timeline · datos de los tres hilos
+   Textos atmosféricos, sin spoilers ni afirmaciones de trama.
+   --------------------------------------------------------- */
+var HITOS = [
+  {
+    año: '1932',
+    titulo: '1932 · El origen',
+    resumen: 'Una ciudad de provincias, un poeta joven y un deseo que todavía no sabe decir su nombre. El amor se cuenta en voz baja y la noche guarda el secreto.',
+    detalle: [
+      'El país acaba de estrenar la Segunda República: hay periódicos en las esquinas, discusiones en los cafés y una alegría nerviosa en el aire. En las casas, en cambio, todavía se baja la voz para ciertas cosas.',
+      'Este es el hilo del deseo: alguien escribe versos que no puede firmar, alguien espera una carta que quizá no llegue. Lo que no se dice en voz alta se refugia en un soneto, y en un soneto cabe toda una vida.'
+    ]
+  },
+  {
+    año: '1937',
+    titulo: '1937 · La herida',
+    resumen: 'La Guerra Civil ha partido el país en dos, y también las historias de quienes se quisieron. Lo que no pudo decirse en vida queda pendiente en la memoria.',
+    detalle: [
+      'Las cartas viajan con miedo y a veces no llegan. Los nombres desaparecen de las paredes y de los papeles, y el amor tiene que aprender a esconderse dos veces: una por lo que siente y otra por lo que el mundo ha decidido castigar.',
+      'Este es el hilo de la herida: el deseo cuando ya no puede protegerse, la memoria como único refugio y la sospecha de que algo quedará para siempre sin contar. Es el tiempo más oscuro y el más luminoso de la película.'
+    ]
+  },
+  {
+    año: '2017',
+    titulo: '2017 · La búsqueda',
+    resumen: 'Ochenta años después, alguien encuentra una huella del pasado y decide seguirla: un papel, una canción a medio terminar, un nombre repetido en una dedicatoria.',
+    detalle: [
+      'Nada obliga a buscar lo que se perdió, salvo ese cosquilleo extraño de saber que algo te pertenece aunque no sepas cómo. Aquí el pasado no llega como lección: llega como pregunta.',
+      'Este es el hilo de la herencia. Porque lo que no se contó no desaparece del todo: se queda quieto, esperando a que alguien de otra época haga la pregunta correcta.'
+    ]
+  }
+];
+
+var hitosAbiertos = null;
+
+function leerConexiones() {
+  var lista = leerLista(CLAVES.conexiones, []);
+  /* Sólo nos interesan los años que existen */
+  return HITOS.map(function(hito){ return hito.año; }).filter(function(año){
+    return lista.indexOf(año) !== -1;
+  });
+}
+
+function actualizarContadorConexiones() {
+  var marcadas = leerConexiones();
+  var valor = document.getElementById('conexiones-valor');
+  if (valor) valor.textContent = marcadas.length + '/' + HITOS.length;
+  return marcadas;
+}
+
+/* Abre o cierra un hito (sólo uno abierto a la vez) */
+function alternarHito(año) {
+  var tarjeta = document.querySelector('.hito[data-anio="' + año + '"]');
+  if (!tarjeta) return;
+  var detalle = tarjeta.querySelector('.hito__detalle');
+  var boton = tarjeta.querySelector('.hito__cabecera');
+  var abrir = (hitosAbiertos !== año);
+
+  /* Cerramos todos */
+  Array.prototype.slice.call(document.querySelectorAll('.hito')).forEach(function(otra){
+    otra.classList.remove('abierta');
+    var otroBoton = otra.querySelector('.hito__cabecera');
+    var otroDetalle = otra.querySelector('.hito__detalle');
+    if (otroBoton) otroBoton.setAttribute('aria-expanded', 'false');
+    if (otroDetalle) otroDetalle.style.maxHeight = '0px';
+  });
+
+  if (abrir) {
+    tarjeta.classList.add('abierta');
+    boton.setAttribute('aria-expanded', 'true');
+    detalle.style.maxHeight = detalle.scrollHeight + 'px';
+    hitosAbiertos = año;
+  } else {
+    hitosAbiertos = null;
+  }
+}
+
+/* Pinta las tres tarjetas de la línea temporal */
+function pintarTimeline() {
+  var contenedor = document.getElementById('timeline');
+  if (!contenedor) return;
+  var marcadas = leerConexiones();
+  contenedor.innerHTML = '';
+
+  var flecha = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>';
+
+  HITOS.forEach(function(hito){
+    var vista = marcadas.indexOf(hito.año) !== -1;
+    var tarjeta = document.createElement('article');
+    tarjeta.className = 'hito' + (vista ? ' vista' : '');
+    tarjeta.setAttribute('data-anio', hito.año);
+
+    var parrafos = hito.detalle.map(function(parrafo){
+      return '<p>' + escapar(parrafo) + '</p>';
+    }).join('');
+
+    tarjeta.innerHTML =
+      '<button class="hito__cabecera" type="button" aria-expanded="false" aria-controls="detalle-' + hito.año + '">' +
+        '<span class="hito__año">' + escapar(hito.año) + '</span>' +
+        '<span class="hito__titulo">' + escapar(hito.titulo) + '</span>' +
+        '<span class="hito__resumen">' + escapar(hito.resumen) + '</span>' +
+        '<span class="hito__flecha">Leer más ' + flecha + '</span>' +
+      '</button>' +
+      '<div class="hito__detalle" id="detalle-' + hito.año + '">' +
+        '<div class="hito__detalle-interior">' + parrafos + '</div>' +
+      '</div>' +
+      '<div class="hito__pie">' +
+        '<button class="marcador" type="button" data-marcar="' + hito.año + '" aria-pressed="' +
+          (vista ? 'true' : 'false') + '" aria-label="Marcar el hilo de ' + hito.año + ' como vista">' +
+          '<span class="marcador__check" aria-hidden="true">' + (vista ? '✓' : '') + '</span>' +
+          '<span class="marcador__texto">' + (vista ? 'Marcada como vista' : 'Marcar como vista') + '</span>' +
+        '</button>' +
+      '</div>';
+
+    contenedor.appendChild(tarjeta);
+
+    tarjeta.querySelector('.hito__cabecera').addEventListener('click', function(){
+      alternarHito(hito.año);
+    });
+    tarjeta.querySelector('.marcador').addEventListener('click', function(){
+      alternarConexion(hito.año);
+    });
+  });
+
+  actualizarContadorConexiones();
+}
+
+/* Marca / desmarca una conexión y la guarda en localStorage */
+function alternarConexion(año) {
+  var marcadas = leerConexiones();
+  var posicion = marcadas.indexOf(año);
+  var ahoraVista = (posicion === -1);
+
+  if (ahoraVista) marcadas.push(año);
+  else marcadas.splice(posicion, 1);
+  guardarLista(CLAVES.conexiones, marcadas);
+
+  var tarjeta = document.querySelector('.hito[data-anio="' + año + '"]');
+  if (tarjeta) {
+    tarjeta.classList.toggle('vista', ahoraVista);
+    var boton = tarjeta.querySelector('.marcador');
+    var check = boton.querySelector('.marcador__check');
+    var texto = boton.querySelector('.marcador__texto');
+    boton.setAttribute('aria-pressed', ahoraVista ? 'true' : 'false');
+    check.textContent = ahoraVista ? '✓' : '';
+    texto.textContent = ahoraVista ? 'Marcada como vista' : 'Marcar como vista';
+  }
+
+  actualizarContadorConexiones();
+  mostrarToast(ahoraVista ? año + ' marcada como vista' : año + ' desmarcada');
+}
+
+function iniciarTimeline() {
+  pintarTimeline();
+  /* Si cambia el tamaño de la pantalla, recalculamos la altura abierta */
+  window.addEventListener('resize', function(){
+    if (!hitosAbiertos) return;
+    var abierto = document.querySelector('.hito[data-anio="' + hitosAbiertos + '"] .hito__detalle');
+    if (abierto) abierto.style.maxHeight = abierto.scrollHeight + 'px';
+  });
+}
+
+/* ---------------------------------------------------------
+   6. Reparto · personajes (nombres inventados para esta guía)
+   Se reparten los intérpretes reales de forma plausible.
+   --------------------------------------------------------- */
+var PERSONAJES = [
+  {
+    nombre: 'Aurelio',
+    actor: 'Antonio de la Torre',
+    epoca: '1932',
+    inicial: 'A',
+    rol: 'El poeta que ama en secreto',
+    corto: 'Escribe de noche lo que no puede vivir de día.',
+    largo: 'Aurelio lleva la libreta siempre a mano y la voz siempre a punto de quebrarse. En 1932 compone sonetos que nadie leerá, dedicados a alguien cuyo nombre no se atreve a escribir entero. Es el retrato del amor oscuro: el deseo que la época obliga a esconder y la belleza que nace justo de esa prohibición.'
+  },
+  {
+    nombre: 'Soledad',
+    actor: 'Lola Dueñas',
+    epoca: '1932',
+    inicial: 'S',
+    rol: 'La mujer que sostiene la casa y el silencio',
+    corto: 'Escucha más de lo que dice y sospecha lo que no le cuentan.',
+    largo: 'Soledad ordena la casa, administra los silencios de la familia y espera. Lo ve todo y calla casi todo: en las miradas que sostiene está la primera grieta del relato. Su papel es el de la memoria doméstica, la que guarda lo que los demás prefieren olvidar.'
+  },
+  {
+    nombre: 'Marcos',
+    actor: 'Miguel Bernardeau',
+    epoca: '1937',
+    inicial: 'M',
+    rol: 'El joven que marcha al frente',
+    corto: 'Tiene la edad perfecta para perderlo todo.',
+    largo: 'Marcos ya no es un chico cuando estalla la guerra, pero tampoco es del todo un hombre. Lleva un retrato en el bolsillo y una canción en la cabeza. Su hilo es el de la juventud arrancada: el amor interrumpido por la Historia y la promesa de volver, que nunca es un contrato.'
+  },
+  {
+    nombre: 'Clara',
+    actor: 'Penélope Cruz',
+    epoca: '1937',
+    inicial: 'C',
+    rol: 'La voz del pasado',
+    corto: 'Escribe cartas que quizá lleguen demasiado tarde.',
+    largo: 'Clara escribe a oscuras, con prisa, sabiendo que el correo puede no llegar nunca. Su voz atraviesa el siglo: es la que recuerda cómo era todo antes de que el país se rompiera. En ella el amor se vuelve testimonio, y el testimonio una forma extraña de resistencia.'
+  },
+  {
+    nombre: 'Mateo',
+    actor: 'Guitarricadelafuente',
+    epoca: '2017',
+    inicial: 'M',
+    rol: 'El músico que busca su origen',
+    corto: 'Le falta una canción para saber quién es.',
+    largo: 'Mateo canta lo que todavía no entiende. Encuentra un fragmento de melodía y un apellido repetido en un papel viejo, y empieza a tirar del hilo. Su hilo es el de la búsqueda: el pasado convertido en herencia y la pregunta de si se puede amar a quien no llegaste a conocer.'
+  },
+  {
+    nombre: 'Amalia',
+    actor: 'Glenn Close',
+    epoca: '2017',
+    inicial: 'A',
+    rol: 'La guardiana de la memoria',
+    corto: 'Recuerda una versión de la historia; no siempre la cuenta.',
+    largo: 'Amalia conserva papeles, retratos y una versión de los hechos que ha cuidado durante décadas. Su memoria es un archivo con puertas cerradas y una llave en el bolsillo. Es el enlace con el presente: quien puede devolverle a Mateo un pasado con nombre y a la historia, su último gesto de ternura.'
+  }
+];
+
+var filtroEpoca = 'todos';
+var filtroTexto = '';
+var disparadorHoja = null;
+
+/* Normaliza texto para búsquedas: minúsculas y sin acentos */
+function normalizar(texto) {
+  var limpio = String(texto).toLowerCase();
+  if (typeof limpio.normalize === 'function') {
+    limpio = limpio.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+  return limpio.trim();
+}
+
+/* Pinta el grid de fichas aplicando filtros de época y texto */
+function pintarReparto() {
+  var contenedor = document.getElementById('reparto');
+  var avisoVacio = document.getElementById('reparto-vacio');
+  if (!contenedor) return;
+
+  var termino = normalizar(filtroTexto);
+  var visibles = PERSONAJES.filter(function(personaje){
+    var coincideEpoca = (filtroEpoca === 'todos' || personaje.epoca === filtroEpoca);
+    var coincideTexto = !termino ||
+      normalizar(personaje.nombre).indexOf(termino) !== -1 ||
+      normalizar(personaje.actor).indexOf(termino) !== -1;
+    return coincideEpoca && coincideTexto;
+  });
+
+  contenedor.innerHTML = '';
+
+  visibles.forEach(function(personaje, posicion){
+    var ficha = document.createElement('button');
+    ficha.type = 'button';
+    ficha.className = 'ficha';
+    ficha.style.animationDelay = (posicion * 35) + 'ms';
+    ficha.setAttribute('aria-label', personaje.nombre + ', interpretado por ' + personaje.actor + '. Abrir retrato completo');
+    ficha.innerHTML =
+      '<span class="ficha__inicial" aria-hidden="true">' + escapar(personaje.inicial) + '</span>' +
+      '<span class="ficha__nombre">' + escapar(personaje.nombre) + '</span>' +
+      '<span class="ficha__actor">' + escapar(personaje.actor) + '</span>' +
+      '<span class="ficha__rol">' + escapar(personaje.corto) + '</span>' +
+      '<span class="etiqueta etiqueta--' + escapar(personaje.epoca) + '">' + escapar(personaje.epoca) + '</span>';
+    ficha.addEventListener('click', function(){
+      abrirHoja(personaje, ficha);
+    });
+    contenedor.appendChild(ficha);
+  });
+
+  if (avisoVacio) avisoVacio.hidden = (visibles.length > 0);
+}
+
+/* Abre la hoja inferior con el retrato ampliado */
+function abrirHoja(personaje, disparador) {
+  document.getElementById('hoja-inicial').textContent = personaje.inicial;
+  document.getElementById('hoja-nombre').textContent = personaje.nombre;
+  document.getElementById('hoja-actor').textContent = personaje.actor;
+  document.getElementById('hoja-rol').textContent = personaje.rol;
+  document.getElementById('hoja-desc').textContent = personaje.largo;
+  var etiqueta = document.getElementById('hoja-epoca');
+  etiqueta.textContent = personaje.epoca;
+  etiqueta.className = 'etiqueta etiqueta--' + personaje.epoca;
+
+  var hoja = document.getElementById('hoja');
+  hoja.classList.add('abierta');
+  hoja.setAttribute('aria-hidden', 'false');
+  document.getElementById('hoja-fondo').classList.add('abierto');
+  document.body.style.overflow = 'hidden';
+  disparadorHoja = disparador || null;
+
+  window.setTimeout(function(){
+    document.getElementById('hoja-cerrar').focus();
+  }, 80);
+}
+
+/* Cierra la hoja y devuelve el foco a la ficha de origen */
+function cerrarHoja() {
+  var hoja = document.getElementById('hoja');
+  if (!hoja.classList.contains('abierta')) return;
+  hoja.classList.remove('abierta');
+  hoja.setAttribute('aria-hidden', 'true');
+  document.getElementById('hoja-fondo').classList.remove('abierto');
+  document.body.style.overflow = '';
+  if (disparadorHoja && typeof disparadorHoja.focus === 'function') {
+    disparadorHoja.focus();
+  }
+  disparadorHoja = null;
+}
+
+/* Mantiene el foco dentro de la hoja mientras está abierta */
+function atraparFoco(evento) {
+  var hoja = document.getElementById('hoja');
+  if (!hoja.classList.contains('abierta')) return;
+  if (evento.key === 'Escape') {
+    evento.preventDefault();
+    cerrarHoja();
+    return;
+  }
+  if (evento.key !== 'Tab') return;
+  var enfocables = hoja.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])');
+  if (!enfocables.length) return;
+  var primero = enfocables[0];
+  var ultimo = enfocables[enfocables.length - 1];
+  if (evento.shiftKey && document.activeElement === primero) {
+    evento.preventDefault();
+    ultimo.focus();
+  } else if (!evento.shiftKey && document.activeElement === ultimo) {
+    evento.preventDefault();
+    primero.focus();
+  }
+}
+
+function iniciarReparto() {
+  document.getElementById('filtros').addEventListener('click', function(evento){
+    var destino = evento.target.closest ? evento.target.closest('.pildora') : null;
+    if (!destino) return;
+    filtroEpoca = destino.getAttribute('data-epoca') || 'todos';
+    Array.prototype.slice.call(document.querySelectorAll('.pildora')).forEach(function(pildora){
+      pildora.setAttribute('aria-pressed', pildora === destino ? 'true' : 'false');
+    });
+    pintarReparto();
+  });
+
+  document.getElementById('buscador').addEventListener('input', function(evento){
+    filtroTexto = evento.target.value || '';
+    pintarReparto();
+  });
+
+  document.getElementById('hoja-cerrar').addEventListener('click', cerrarHoja);
+  document.getElementById('hoja-fondo').addEventListener('click', cerrarHoja);
+  document.addEventListener('keydown', atraparFoco);
+
+  pintarReparto();
+}
+
+/* ---------------------------------------------------------
+   7. Arranque
+   --------------------------------------------------------- */
+function iniciarApp() {
+  iniciarPestanas();
+  iniciarLogicaTrivia();
+  iniciarTimeline();
+  iniciarReparto();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', iniciarApp);
+} else {
+  iniciarApp();
+}
+</script>
+</body>
+</html>
